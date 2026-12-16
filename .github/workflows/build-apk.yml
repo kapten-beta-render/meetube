@@ -2,7 +2,7 @@ name: Build APK
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +23,27 @@ jobs:
         with:
           name: meetube-debug-apk
           path: mobile/build/outputs/**/*.apk
+      # A debug build has no signing secrets, so this publishes a pre-release with the APKs
+      # attached instead of a version release. The tag is debug-<run number>: it never matches
+      # release.yml's "v*" trigger, so this cannot start the signed release pipeline.
+      - name: Publish test release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-${{ github.run_number }}
+          name: MeeTube debug test build ${{ github.run_number }} - throwaway key, not an app release
+          prerelease: true
+          files: |
+            mobile/build/outputs/renamed_apks/stmobileDebug/MeeTube_*_arm64-v8a.apk
+            mobile/build/outputs/renamed_apks/stmobileDebug/MeeTube_*_universal.apk
+          body: |
+            Test build of this fork, built by GitHub Actions from commit `${{ github.sha }}`.
+
+            | Your phone | APK |
+            | :-- | :-- |
+            | **Most phones** | `arm64-v8a` - tap this one |
+            | **If that will not install** | `universal` |
+
+            This is a **debug** build. It is signed with a throwaway debug key, so it cannot
+            update itself and it cannot be published as a real release. Its app id is
+            `com.hassan.meetube.debug`, so it installs beside a real MeeTube instead of
+            replacing it. Nothing here is a version of the app.
