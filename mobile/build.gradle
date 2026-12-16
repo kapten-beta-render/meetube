@@ -193,7 +193,10 @@ android {
         buildConfigField "boolean", "BENCHMARK", "false"
         // NEWTUBE(fdroid): -Pfdroid turns the in-app updater off - F-Droid delivers the updates, and
         // its inclusion policy forbids self-updates that aren't an explicit opt-in.
-        buildConfigField "boolean", "IN_APP_UPDATES", project.hasProperty('fdroid') ? "false" : "true"
+        // FORK IDENTITY: a fork has no release feed of its own (no meetube.json in its releases),
+        // so the in-app updater would either find nothing or offer the upstream app. Off, exactly
+        // like the store build. Empty forkRepo (or -Pfdroid) keeps the old behaviour.
+        buildConfigField "boolean", "IN_APP_UPDATES", (project.hasProperty('fdroid') || !forkRepo.isEmpty()) ? "false" : "true"
 
         // The content of Universal apk
         ndk {
