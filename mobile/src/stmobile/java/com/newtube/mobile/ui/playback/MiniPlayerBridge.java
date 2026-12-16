@@ -268,6 +268,19 @@ public final class MiniPlayerBridge {
         return isActive() ? sActivity.get().getSessionTexture() : null;
     }
 
+    /**
+     * MEETUBE(pip-card): the mini card renders the session through a SurfaceView of its own while
+     * its host floats in PiP ({@code null}: back to the session texture). A SurfaceView gets a layer
+     * of its own and the frame-rate hint a TextureView inside the host's window cannot (#259); the
+     * card keeps the texture everywhere else, where the rounded, blended card needs it.
+     */
+    public static void renderToCardSurface(@Nullable android.view.SurfaceView surface) {
+        MobilePlaybackActivity activity = sActivity.get();
+        if (isActive() && activity != null) {
+            activity.renderToCardSurface(surface);
+        }
+    }
+
     /** Last card frame, captured by Browse when it detaches; shown by the expanding player. */
     public static void setHandoffStill(@Nullable Bitmap frame) {
         sHandoffStill = frame;

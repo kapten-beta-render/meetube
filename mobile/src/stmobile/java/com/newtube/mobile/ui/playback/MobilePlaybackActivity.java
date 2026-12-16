@@ -2577,6 +2577,10 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mSessionSurface != null) {
             mPlayer.setVideoSurface(mSessionSurface);
         }
+        if (mCardPipSurface != null) {
+            // MEETUBE(pip-card): the card is still the PiP window; an engine restart keeps rendering there.
+            mPlayer.setVideoSurfaceView(mCardPipSurface);
+        }
         mHdrOutput = false; // a new player starts on the texture; its tracks switch it (#35)
         finishHdrSwap();
         // The stock black shutter only lifts on a "rendered first frame" event tied to
@@ -7574,6 +7578,9 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mHdrSwapPending;
 
     private void updateHdrOutput() {
+        if (mCardPipSurface != null) {
+            return; // MEETUBE(pip-card): the mini card's own SurfaceView is the output, see renderToCardSurface
+        }
         // Shorts stay on the texture (SDR): the SurfaceView fought the overlay's glass, peek and paging
         boolean want = mPlayer != null && mHdrTrack && mMorphFraction == 0f && !MiniPlayerBridge.isActive()
                 && (mShorts == null || !mShorts.isActive());
@@ -7821,7 +7828,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 // Very first availability: adopt this texture for the whole session.
                 mSessionTexture = texture;
                 mSessionSurface = new Surface(texture);
-                if (mPlayer != null && !mHdrOutput) {
+                if (mPlayer != null && !mHdrOutput && mCardPipSurface == null) {
                     mPlayer.setVideoSurface(mSessionSurface);
                 }
             } else if (texture != mSessionTexture) {
@@ -7966,6 +7973,62 @@ public class MobilePlaybackActivity extends MobileActivity
     /** Session-long video texture, handed to the Browse mini card (see MiniPlayerBridge). */
     SurfaceTexture getSessionTexture() {
         return mSessionTexture;
+    }
+
+    // ---------------------------------------------------------------------------------
+    // MEETUBE(pip-card): a PiP window entered from the mini card is the HOST's window, so the
+    // video cannot use this Activity's SurfaceView - the card re-parents the session texture into
+    // a TextureView instead, and a texture frame waits on the host's UI-thread composition with no
+    // frame-rate hint (#259). That is the stutter of leaving Home from the card, and it is absent
+    // when the player itself floats. So while the card is in PiP it hands this Activity a
+    // SurfaceView of its own to render into; every other moment (docked card, expand, plain
+    // playback) the session texture stays the output, and the card keeps its rounded, blended look.
+    // ---------------------------------------------------------------------------------
+
+    /** The mini card's SurfaceView while its host floats in PiP; null otherwise. */
+    @Nullable
+    private android.view.SurfaceView mCardPipSurface;
+
+    /**
+     * Render the session into the card's SurfaceView (its host is in PiP), or back into the session
+     * texture when {@code surface} is null. Idempotent. The surface change is the one the HDR switch
+     * already performs on this player ({@link #updateHdrOutput()}), i.e. media3 moves the decoder's
+     * output surface instead of rebuilding it on API 23+.
+     */
+    void renderToCardSurface(@Nullable android.view.SurfaceView surface) {
+        if (mCardPipSurface == surface) {
+            return;
+        }
+        android.view.SurfaceView previous = mCardPipSurface;
+        mCardPipSurface = surface;
+        if (previous != null) {
+            previous.removeOnLayoutChangeListener(mCardPipLayout);
+        }
+        if (mPlayer == null) {
+            return;
+        }
+        if (surface != null) {
+            mPlayer.setVideoSurfaceView(surface);
+            surface.addOnLayoutChangeListener(mCardPipLayout);
+            capToCardPipWindow(surface);
+        } else if (mSessionSurface != null) {
+            mPlayer.setVideoSurface(mSessionSurface);
+            updateHdrOutput(); // the HDR / high-fps SurfaceView may want the output back
+        }
+        NetPath.log("pip-card surface=" + (surface != null ? "card" : "session"));
+    }
+
+    /** The PiP window is not the card's size: keep fetching rungs for the window that shows them. */
+    private final View.OnLayoutChangeListener mCardPipLayout =
+            (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> capToCardPipWindow(v);
+
+    private void capToCardPipWindow(android.view.View window) {
+        if (mExoPlayerController == null || window.getWidth() <= 0 || window.getHeight() <= 0) {
+            return; // not laid out yet: the layout listener calls back
+        }
+        // Same cap the player's own PiP entry applies, sized from the window the frames go to.
+        // Lifting a cap is an ordinary ABR up-switch (VideoViewportCap), never a stall.
+        mExoPlayerController.setSmallWindowViewport("pip", window.getWidth(), window.getHeight());
     }
 
     /** Detach the TextureView so the session texture is free for another view's GL consumer. */

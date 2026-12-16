@@ -63,6 +63,10 @@ public final class MiniPip {
     private float mSavedRadius;
     private int mSavedStroke;
     private final Map<View, Integer> mSiblingVisibility = new LinkedHashMap<>();
+    /** MEETUBE(pip-card): the SurfaceView the card's video renders through while the window floats. */
+    private android.view.SurfaceView mCardSurface;
+    /** The card's other frame children, hidden while that SurfaceView is the picture. */
+    private final Map<View, Integer> mFrameHidden = new LinkedHashMap<>();
 
     /** {@code onClosed}: the PiP window was closed - stop the video with it. */
     public MiniPip(Activity host, View card, Runnable onClosed, View... chrome) {
@@ -214,8 +218,10 @@ public final class MiniPip {
             mAudioExit = false;
             watchAudio(true);
             fillWindow();
+            attachCardSurface(); // MEETUBE(pip-card): a layer of its own, not the host's texture
         } else {
             watchAudio(false);
+            detachCardSurface(); // before the card comes back: the session texture is the output again
             restoreCard();
             // Closed, the screen stops - before this callback (Android 16) or right after it;
             // expanded, it resumes (onResume clears the pending close).
@@ -244,6 +250,7 @@ public final class MiniPip {
 
     private void close() {
         mDismissPending = false;
+        detachCardSurface();
         if (mAudioExit) { // headphones: the window went, the sound plays on
             mAudioExit = false;
             mBehind = true;
@@ -294,6 +301,78 @@ public final class MiniPip {
         setChromeVisible(false);
         if (mCard instanceof MaterialCardView) {
             MiniSize.fill((MaterialCardView) mCard);
+        }
+    }
+
+    /**
+     * MEETUBE(pip-card): the floating window's picture is a SurfaceView, not the card's TextureView.
+     * The window is the HOST Activity's, so the session texture would be composited by that
+     * Activity's UI thread with no layer and no frame-rate hint (#259) - the stutter seen leaving
+     * Home from the card but not from the player itself. The player renders into this view for the
+     * window's life; the texture's views step aside so they cannot draw over it (a SurfaceView is
+     * composed behind its window). Docked, expanded or closed, the card is the texture again.
+     * MiniSize.fill() has already made the frame the window's own shape, so nothing here is
+     * cropped or rounded (the pill's cover never reaches the PiP window).
+     */
+    private void attachCardSurface() {
+        View frame = mCard.findViewById(R.id.mobile_mini_player_frame);
+        if (!(frame instanceof ViewGroup)) {
+            return;
+        }
+        ViewGroup group = (ViewGroup) frame;
+        if (mCardSurface == null) {
+            mCardSurface = new android.view.SurfaceView(mHost);
+            mCardSurface.setBackgroundColor(0xFF000000);
+            mCardSurface.getHolder().addCallback(mCardSurfaceHolder);
+        }
+        if (mCardSurface.getParent() != group) {
+            group.addView(mCardSurface, 0, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        mCardSurface.setVisibility(View.VISIBLE);
+        // The player takes this surface the moment the holder has one (mCardSurfaceHolder); a
+        // surface that is already valid here is a re-entry and takes it now.
+        if (mCardSurface.getHolder().getSurface().isValid()) {
+            MiniPlayerBridge.renderToCardSurface(mCardSurface);
+        }
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child != mCardSurface) {
+                mFrameHidden.put(child, child.getVisibility());
+                child.setVisibility(View.INVISIBLE);
+            }
+        }
+        NetPath.log("mini-pip card-surface on");
+    }
+
+    /** The card SurfaceView's holder: the player follows it, never a dead surface. */
+    private final android.view.SurfaceHolder.Callback mCardSurfaceHolder =
+            new android.view.SurfaceHolder.Callback() {
+                @Override
+                public void surfaceCreated(android.view.SurfaceHolder holder) {
+                    MiniPlayerBridge.renderToCardSurface(mCardSurface);
+                }
+
+                @Override
+                public void surfaceChanged(android.view.SurfaceHolder holder, int format, int width,
+                        int height) {
+                }
+
+                @Override
+                public void surfaceDestroyed(android.view.SurfaceHolder holder) {
+                    MiniPlayerBridge.renderToCardSurface(null);
+                }
+            };
+
+    /** The window is gone: the session texture paints the card again, then the extra layer goes. */
+    private void detachCardSurface() {
+        for (Map.Entry<View, Integer> child : mFrameHidden.entrySet()) {
+            child.getKey().setVisibility(child.getValue());
+        }
+        mFrameHidden.clear();
+        MiniPlayerBridge.renderToCardSurface(null);
+        if (mCardSurface != null && mCardSurface.getParent() instanceof ViewGroup) {
+            ((ViewGroup) mCardSurface.getParent()).removeView(mCardSurface);
         }
     }
 
