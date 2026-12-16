@@ -359,6 +359,12 @@ public class MobileBrowseActivity extends MobileActivity
     };
     private Player mMiniScreenOnPlayer;
     private static final long MINI_TICK_MS = 500;
+    /**
+     * MEETUBE(pip-card): in the PiP window this tick only refreshes a 2 dp line and the play icon,
+     * and every run redraws the window the card lives in. The video has a layer of its own there
+     * (the card's SurfaceView), but the redraw still costs frames: a quarter of the rate is enough.
+     */
+    private static final long MINI_TICK_PIP_MS = 2000;
     /** NEWTUBE(motion): the longest the expanding player waits for this card to fold. */
     private static final long MINI_FOLD_WAIT_MS = 50;
     /** NEWTUBE(motion): the card was pre-drawn for a minimize; its buttons fade in once it is ours. */
@@ -1394,7 +1400,10 @@ public class MobileBrowseActivity extends MobileActivity
         }
         updateMiniPlayPauseIcon(player);
         MiniPlayerBridge.fitToVideo(mMiniPlayerFrame); // an autoplayed next video may have another shape
-        Utils.postDelayed(mMiniPlayerTick, MINI_TICK_MS);
+        // MEETUBE(pip-card): the floating window repaints on every tick; at a quarter of the rate it
+        // still shows progress, and stops competing with the video for frames.
+        boolean pinned = mMiniPip != null && mMiniPip.isPinned();
+        Utils.postDelayed(mMiniPlayerTick, pinned ? MINI_TICK_PIP_MS : MINI_TICK_MS);
     }
 
     private void updateMiniPlayPauseIcon(ExoPlayer player) {
