@@ -109,7 +109,8 @@
         android:name="com.newtube.mobile.MobileMainApplication"
         android:banner="@drawable/meetube_tv_banner"
         android:theme="@style/Theme.NewTube"
-        android:icon="@drawable/ic_meetube_mark_default"
+        android:icon="@mipmap/app_icon"
+        android:roundIcon="@mipmap/app_icon_round"
         tools:replace="android:name,android:theme,android:icon">
 
         <!-- TV autostart (boot, screen on, charger, shutdown...) for the remote control service,
