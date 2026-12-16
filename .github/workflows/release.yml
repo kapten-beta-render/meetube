@@ -78,7 +78,7 @@ jobs:
           test -s changes.md
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/MeeTube_${TAG#v}"
           # MeeTube TV ships from yashoncode/meetube-tv under tv-vX.Y.Z tags: the newest non-beta one's universal APK.
-          tv_repo=yashoncode/meetube-tv
+          tv_repo="${GITHUB_REPOSITORY_OWNER}/meetube-tv"
           tv=$(gh release list --repo "$tv_repo" --exclude-pre-releases --limit 100 --json tagName \
             --jq '[.[].tagName | select(startswith("tv-v"))][0] // empty')
           {
