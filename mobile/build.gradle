@@ -222,6 +222,12 @@ android {
         }
     }
 
+    // TEST-ONLY SIGNING KEY. keystore.properties points at zaylo-debug.keystore in the repo root,
+    // the fixed key the Zaylo test builds use so each build installs over the last one. That
+    // keystore is committed to a public repo, so its signing identity is public: anyone can sign an
+    // APK Android will accept as an update to these builds. It must never sign a real release -
+    // generate a fresh key, keep it private, and expect one uninstall when switching to it.
+    // See zaylo-debug.keystore.README.md.
     signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
