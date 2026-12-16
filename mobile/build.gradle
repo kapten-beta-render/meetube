@@ -129,6 +129,27 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+// FORK IDENTITY (see gradle.properties): the applicationId, the release feed the updater reads,
+// and the About links. Read here so a fork sets them in one place, never in the source.
+def forkRepo = (project.findProperty('forkRepo') ?: '').toString().trim()
+def forkOwner = (project.findProperty('forkOwner') ?: (forkRepo.contains('/') ? forkRepo.split('/')[0] : '')).toString().trim()
+def forkTvRepo = (project.findProperty('forkTvRepo') ?: (forkOwner ? forkOwner + '/meetube-tv' : '')).toString().trim()
+def forkAppId = (project.findProperty('appId') ?: 'io.yash.meetube').toString().trim()
+def forkDevName = (project.findProperty('devName') ?: forkOwner ?: 'MeeTube').toString().trim()
+if (forkDevName.isEmpty()) {
+    forkDevName = 'MeeTube'
+}
+// A resValue is written into the generated resources verbatim, so escape what an Android string cannot hold.
+def androidString = { String v ->
+    v.replace("\\", "\\\\").replace("&", "&amp;").replace("<", "&lt;").replace("'", "\\'").replace('"', '\\"')
+}
+if (forkRepo.isEmpty()) {
+    logger.warn("MeeTube fork: forkRepo is not set - the in-app updater, the bug-report button, the Discord add-on and the karaoke packs are DISABLED. The app will not read MeeTube's release feed.")
+}
+if (forkAppId == 'io.yash.meetube') {
+    logger.warn("MeeTube fork: appId is still the upstream io.yash.meetube - set appId in gradle.properties before the first release.")
+}
+
 android {
     // NOTE: this is the R package the code imports (unchanged from the TV era on purpose).
     namespace = 'com.liskovsoft.smartyoutubetv2.tv'
@@ -318,7 +339,17 @@ android {
             // package name never has to change if the app is ever renamed — "arc" ties to the
             // arch-"n" launcher mark (Catalan for "arch"). This ID is permanent once released;
             // do not couple it to the marketing name. See docs/gtm + the legal-risk memo.
-            applicationId "io.yash.meetube"
+            applicationId forkAppId
+            // The release feed, the report button and the About links come from gradle.properties.
+            buildConfigField "String", "FORK_REPO", "\"${forkRepo}\""
+            buildConfigField "String", "FORK_OWNER", "\"${forkOwner}\""
+            buildConfigField "String", "FORK_TV_REPO", "\"${forkTvRepo}\""
+            resValue "string", "mobile_about_repo_url", forkRepo ? "https://github.com/${forkRepo}" : "https://github.com"
+            resValue "string", "mobile_about_site_url", forkRepo ? "https://github.com/${forkRepo}" : "https://github.com"
+            resValue "string", "mobile_about_dev_handle", forkOwner ? "github.com/${forkOwner}" : "github.com"
+            resValue "string", "mobile_about_dev_url", forkOwner ? "https://github.com/${forkOwner}" : "https://github.com"
+            resValue "string", "mobile_about_tv_repo_url", forkTvRepo ? "github.com/${forkTvRepo}" : "github.com"
+            resValue "string", "mobile_about_dev_name", androidString(forkDevName)
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
             // NewTube versions independently of upstream SmartTube (defaultConfig carries the

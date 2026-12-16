@@ -18,6 +18,7 @@ translator fails falls back to English in the app. Usage (release.yml runs it on
 """
 import argparse
 import json
+import os
 import pathlib
 import re
 import sys
@@ -25,7 +26,10 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "yashoncode/meetube"
+# FORK IDENTITY: the repo whose releases the manifest points at. GitHub Actions sets
+# GITHUB_REPOSITORY to the repo being released, and --repo overrides it. There is no default: a
+# manifest that silently points at MeeTube's releases would hand the fork's users upstream's APK.
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
 # x86_64 and anything else get the universal APK (arm64-v8a + armeabi-v7a), the README's "not sure"
 # file: x86_64 devices run it through ARM translation. One without translation had no release APK
 # to install in the first place (the x86 one runs only where 32-bit x86 is also supported).
@@ -148,12 +152,18 @@ def parse_changelog(path):
 
 
 def main():
+    global REPO
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True, help="release tag, e.g. v1.10.3")
     ap.add_argument("--dist", required=True, help="folder with the release APKs")
     ap.add_argument("--out", required=True)
     ap.add_argument("--versions", type=int, default=4, help="how many versions' changelogs to list")
+    ap.add_argument("--repo", default=REPO, help="owner/repo the manifest points at (default: $GITHUB_REPOSITORY)")
     args = ap.parse_args()
+
+    if not args.repo:
+        sys.exit("--repo (or GITHUB_REPOSITORY) is required: the manifest must point at your own releases")
+    REPO = args.repo
 
     name = args.tag[1:] if args.tag.startswith("v") else args.tag
     english = parse_changelog(ROOT / "CHANGELOG.md")

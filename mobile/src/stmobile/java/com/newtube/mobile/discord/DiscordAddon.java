@@ -42,7 +42,14 @@ import dalvik.system.DexClassLoader;
  */
 public final class DiscordAddon {
     private static final String TAG = "DiscordAddon";
-    private static final String URL = "https://github.com/yashoncode/meetube/releases/download/discord-status-addon-v1/discord-presence-1.dex";
+    /**
+     * FORK IDENTITY: the add-on's dex ships in the fork's own releases (still pinned by SIZE and
+     * SHA-256 below, so a tampered file never loads). Empty when forkRepo is unset: the add-on is
+     * then unavailable rather than fetched from MeeTube's releases.
+     */
+    private static final String URL = com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO.isEmpty() ? ""
+            : "https://github.com/" + com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO
+            + "/releases/download/discord-status-addon-v1/discord-presence-1.dex";
     public static final long SIZE = 18988;
     private static final String SHA256 = "2b010dd28467188bbee8bc47468b46fca37c8f046478ca597b426a05814b969f";
     private static final String ENTRY = "io.yash.meetube.discord.Presence";
@@ -103,6 +110,9 @@ public final class DiscordAddon {
     }
 
     private static void fetch(File part) throws Exception {
+        if (URL.isEmpty()) {
+            throw new IOException("no fork release feed configured (forkRepo is unset)");
+        }
         MessageDigest sha = MessageDigest.getInstance("SHA-256");
         HttpURLConnection conn = (HttpURLConnection) new URL(URL).openConnection();
         try {

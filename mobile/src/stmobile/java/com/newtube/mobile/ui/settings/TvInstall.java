@@ -65,7 +65,10 @@ final class TvInstall {
     private static final String TAG = "TvInstall";
     private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
     // MeeTube TV has its own repo since 1.1.1; its tv-vX.Y.Z tags and MeeTubeTV_X.Y.Z_<abi>.apk names stayed.
-    private static final String RELEASES = "https://api.github.com/repos/yashoncode/meetube-tv/releases?per_page=30";
+    /** FORK IDENTITY: the fork's TV companion repo (gradle.properties: forkTvRepo). */
+    private static final String RELEASES = com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_TV_REPO.isEmpty()
+            ? "" : "https://api.github.com/repos/" + com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_TV_REPO
+            + "/releases?per_page=30";
     private static final AtomicBoolean INSTALLING = new AtomicBoolean();
     private final Context mContext;
     private final View mRoot;

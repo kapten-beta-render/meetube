@@ -156,7 +156,17 @@ public final class AppUpdates implements AppUpdateCheckerListener {
             return new String[] {override};
         }
 
-        return context.getResources().getStringArray(R.array.update_urls);
+        // FORK IDENTITY: the feed is the fork's own repo, never MeeTube's. An upstream manifest
+        // would offer MeeTube's build over this one, and the install would then die on the
+        // signature. No repo configured = no feed at all.
+        String repo = BuildConfig.FORK_REPO;
+        if (repo.isEmpty()) {
+            return new String[0];
+        }
+        return new String[] {
+                "https://github.com/" + repo + "/releases/latest/download/meetube.json",
+                "https://github.com/" + repo + "/releases/download/latest/meetube.json",
+        };
     }
 
     /** First run after an update we handed to the installer: remember to say so, once. */
@@ -195,6 +205,10 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     public boolean checkIfDue(String reason) {
         if (!BuildConfig.IN_APP_UPDATES) {
             return false; // store build (-Pfdroid): the store delivers updates, nothing is checked
+        }
+
+        if (mManifestUrls.length == 0) {
+            return false; // no feed of our own (forkRepo unset): never read MeeTube's
         }
 
         // Only while nothing is on offer: with an update found (the You row already shows it) a
@@ -263,6 +277,12 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
     public void check() {
         if (mPhase == Phase.CHECKING || mPhase == Phase.DOWNLOADING) {
+            return;
+        }
+
+        if (mManifestUrls.length == 0) {
+            Log.w(TAG, "no update feed configured (forkRepo is unset)");
+            setPhase(Phase.CHECK_FAILED);
             return;
         }
 

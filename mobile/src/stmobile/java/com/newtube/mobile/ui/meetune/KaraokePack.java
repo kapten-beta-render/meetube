@@ -46,7 +46,10 @@ public final class KaraokePack {
 
     private static final String TAG = "KaraokePack";
     private static final String VERSION = "1";
-    private static final String RELEASE = "https://github.com/yashoncode/meetube/releases/download/karaoke-1/karaoke-";
+    /** FORK IDENTITY: the packs ship in the fork's own releases (each file still SHA-256 pinned). */
+    private static final String RELEASE = com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO.isEmpty() ? ""
+            : "https://github.com/" + com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO
+            + "/releases/download/karaoke-1/karaoke-";
     private static final String DEX = "classes.dex";
     private static final String RUNTIME = "runtime";
     private static final String MODEL = "model";
@@ -230,6 +233,9 @@ public final class KaraokePack {
     }
 
     private static void fetch(Asset asset, File archive, LongConsumer progress) throws Exception {
+        if (RELEASE.isEmpty()) {
+            throw new IOException("no fork release feed configured (forkRepo is unset)");
+        }
         long size = asset.size;
         MessageDigest sha = MessageDigest.getInstance("SHA-256");
         HttpURLConnection conn = (HttpURLConnection) new URL(RELEASE + asset.name + ".zip").openConnection();

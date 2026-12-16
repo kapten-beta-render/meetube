@@ -1,7 +1,13 @@
 apply from: gradle.ext.sharedModulesConstants
 apply plugin: 'com.android.library'
 
+// FORK IDENTITY (gradle.properties: forkRepo): About's Source code and License links. Empty =
+// github.com, so a build with no fork configured never links MeeTube's repository.
+def forkRepo = (project.findProperty('forkRepo') ?: '').toString().trim()
+
 android {
+    resValue "string", "about_source_code_url", forkRepo ? "https://github.com/${forkRepo}" : "https://github.com"
+    resValue "string", "about_license_url", forkRepo ? "https://github.com/${forkRepo}/blob/main/LICENSE" : "https://github.com"
     namespace = 'com.liskovsoft.smartyoutubetv2.common'
 
     // FIX: Default interface methods are only supported starting with Android N (--min-api 24)

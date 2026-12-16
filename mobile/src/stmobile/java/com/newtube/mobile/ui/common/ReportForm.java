@@ -34,7 +34,9 @@ import com.liskovsoft.youtubeapi.service.YouTubeSignInService;
  * whole report on the clipboard for anywhere else.
  */
 public final class ReportForm {
-    private static final String NEW_ISSUE = "https://github.com/yashoncode/meetube/issues/new";
+    /** FORK IDENTITY: the fork's own tracker, from gradle.properties (forkRepo). Empty = unset. */
+    private static final String NEW_ISSUE = com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO.isEmpty()
+            ? "" : "https://github.com/" + com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO + "/issues/new";
     private static final String APP = "MeeTube (phone or tablet)";
 
     private ReportForm() {
@@ -89,6 +91,14 @@ public final class ReportForm {
                 if (report.body.isEmpty()) {
                     bodyLayout.setError(activity.getString(R.string.mobile_report_needs_text));
                     body.requestFocus();
+                    return;
+                }
+                if (NEW_ISSUE.isEmpty()) {
+                    // No fork tracker configured: the clipboard copy is the whole report.
+                    ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+                    clipboard.setPrimaryClip(ClipData.newPlainText("MeeTube report", report.markdown()));
+                    MessageHelpers.showMessage(activity, R.string.mobile_report_copied);
+                    dialog.dismiss();
                     return;
                 }
                 try {

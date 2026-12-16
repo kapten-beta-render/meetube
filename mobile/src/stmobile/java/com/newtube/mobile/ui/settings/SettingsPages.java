@@ -309,11 +309,11 @@ public final class SettingsPages {
             if (Build.VERSION.SDK_INT >= 26 && page instanceof SettingsPageFragment) {
                 ((SettingsPageFragment) page).openPage(TV_INSTALL);
             } else {
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv");
+                Utils.openLinkExt(context, "https://" + context.getString(R.string.mobile_about_tv_repo_url));
             }
         });
         card.findViewById(R.id.about_tv_repo).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv"));
+                Utils.openLinkExt(context, "https://" + context.getString(R.string.mobile_about_tv_repo_url)));
         TiltParallax.attach((android.view.ViewGroup) card, 0.6f, card.findViewById(R.id.about_tv_shot));
         return card;
     }

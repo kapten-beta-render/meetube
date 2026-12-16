@@ -56,7 +56,10 @@ public final class MeeTuneSpotify {
     // The web player's persisted query codes, built in (as of 2026-11). Spotify retires a code when it
     // changes the query; then the new one goes in spotify/codes.json in MeeTube's repo, which every
     // phone reads at most every six hours ({@link #code}), so no app update is needed.
-    private static final String CODES = "https://raw.githubusercontent.com/yashoncode/meetube/main/spotify/codes.json";
+    /** FORK IDENTITY: the codes list comes from the fork's own repo; empty = feature off. */
+    private static final String CODES = com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO.isEmpty() ? ""
+            : "https://raw.githubusercontent.com/" + com.liskovsoft.smartyoutubetv2.tv.BuildConfig.FORK_REPO
+            + "/main/spotify/codes.json";
     private static final long CODES_EVERY_MS = 6 * 60 * 60_000L;
     private static final String SEARCH = "db61238974d27839a136c9dc02bfdbe3fab7635f21cf85976ebff9a1ee281345";
     private static final String CANVAS = "575138ab27cd5c1b3e54da54d0a7cc8d85485402de26340c2145f0f6bb5e7a9f";
