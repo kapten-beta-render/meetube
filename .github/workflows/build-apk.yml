@@ -18,7 +18,10 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew :mobile:assembleStmobileDebug
+          # -PsideBySide keeps the .debug app id, so a build installs over the previous Zaylo
+          # build instead of over a release install; the fixed key in signing/ is what makes the
+          # update in place work.
+          ./gradlew :mobile:assembleStmobileDebug -PsideBySide
       # The Gradle rename task names the APKs after the upstream app (MeeTube_<version>_<abi>.apk).
       # Copy them under this app's name here, so the artifact and the release say Zaylo and nothing
       # in the signed release pipeline has to change.
