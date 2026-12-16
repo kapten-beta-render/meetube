@@ -3,6 +3,7 @@
     <string name="mobile_player_back">رجوع</string>
     <string name="mobile_player_minimize">تصغير</string>
     <string name="mobile_player_audio_only">الصوت فقط</string>
+    <string name="mobile_player_open_meetune">افتح في MeeTune</string>
     <string name="mobile_player_audio_off">تشغيل الفيديو</string>
     <string name="mobile_player_play">تشغيل</string>
     <string name="mobile_player_pause">إيقاف مؤقت</string>
@@ -87,7 +88,26 @@
     <string name="mobile_settings_player_buttons_top">الشريط العلوي</string>
     <string name="mobile_settings_player_buttons_center">الوسط</string>
     <string name="mobile_settings_player_buttons_fullscreen">إجراءات ملء الشاشة</string>
+    <string name="mobile_settings_watch_buttons_order">تحت الفيديو (اسحب للترتيب)</string>
+    <string name="mobile_settings_watch_buttons_order_note">اسحب الأزرار اللي تحت الفيديو ورتّبها زي ما تحب.</string>
+    <string name="mobile_settings_shorts_buttons_side">Shorts، جانب الفيديو (اسحب للترتيب)</string>
+    <string name="mobile_settings_shorts_buttons_top">Shorts، أعلى اليمين (اسحب للترتيب)</string>
+    <string name="mobile_settings_buttons_tab_video">فيديو</string>
+    <string name="mobile_settings_buttons_tab_full">شاشة كاملة</string>
+    <string name="mobile_settings_buttons_tab_shorts">Shorts</string>
+    <string name="mobile_settings_buttons_hint_tap">انقر على زرار تخفيه أو تظهره</string>
+    <string name="mobile_settings_buttons_hint_drag">انقر تخفي أو تظهر. اضغط مطوّل واسحب تنقل</string>
+    <string name="mobile_settings_buttons_glass_all_on">ضيف دايرة لكل زرار</string>
+    <string name="mobile_settings_buttons_glass_all_off">شيل كل الدواير</string>
+    <string name="mobile_settings_buttons_mode_show">إظهار أو إخفاء</string>
+    <string name="mobile_settings_buttons_mode_glass">دايرة زجاج</string>
+    <string name="mobile_settings_buttons_hint_glass">انقر على زرار تضيف أو تشيل دايرته الزجاج</string>
+    <string name="mobile_settings_buttons_no_glass">الزرار ده مفيش له دايرة زجاج</string>
+    <string name="mobile_settings_buttons_always">الزرار ده ظاهر دايمًا</string>
+    <string name="mobile_settings_shorts_buttons_note">اسحب المقبض عشان ترتّب. اقفل واحد عشان تخفيه.</string>
     <string name="mobile_settings_player_prev_next">السابق والتالي</string>
+    <string name="mobile_settings_player_buttons_inline">أسفل الفيديو (حجم عادي)</string>
+    <string name="mobile_settings_player_inline_pills">السرعة والجودة</string>
     <string name="mobile_player_lock">قفل الشاشة</string>
     <string name="mobile_player_locked">الشاشة مقفلة · انقر لفتح القفل</string>
     <string name="mobile_transcript">نص الفيديو</string>
@@ -116,6 +136,37 @@
     <string name="mobile_watch_share_subject">شاهد هذا الفيديو</string>
     <string name="mobile_watch_share_at">المشاركة بدءًا من %1$s</string>
     <string name="mobile_comments_entry">التعليقات</string>
+    <string name="mobile_settings_card_style">شكل الكارت</string>
+    <string name="mobile_you_support">ادعم Zaylo</string>
+    <string name="mobile_card_style_plain">مبسّط</string>
+    <string name="mobile_card_style_plain_desc">زجاج خفيف على أسود بحافة زجاج، من غير لون مميز</string>
+    <string name="mobile_card_style_minimal">Zaylo مبسّط</string>
+    <string name="mobile_card_style_minimal_desc">توهّج خفيف باللون المميز في أعلى اليمين، والحافة بتسخن في أسفل اليمين</string>
+    <string name="mobile_card_style_ember">جمرة في الركن</string>
+    <string name="mobile_card_style_ember_desc">أسود تقريبًا، بنور واحد باللون المميز متجمّع في أسفل اليمين</string>
+    <string name="mobile_card_style_frosted">زجاج مصنفر</string>
+    <string name="mobile_card_style_frosted_desc">زجاج لبني فوق نور مميز مضبّب</string>
+    <string name="mobile_card_style_mist">ضباب اللون المميز</string>
+    <string name="mobile_card_style_mist_desc">غسيل خفيف باللون المميز بيطلع من الشمال</string>
+    <string name="mobile_card_style_rim">حافة منوّرة</string>
+    <string name="mobile_card_style_rim_desc">اللون المميز على الحافة العلوية بس</string>
+    <string name="mobile_card_style_dual">نور مزدوج</string>
+    <string name="mobile_card_style_dual_desc">توهّج باللون المميز تحت ولمعة بيضا فوق</string>
+    <string name="mobile_settings_launch_animation">أنيميشن الفتح</string>
+    <string name="mobile_launch_glass_tile">بلاطة زجاج</string>
+    <string name="mobile_launch_glass_tile_desc">بلاطة زجاج فيها زرار التشغيل ولمعة نور</string>
+    <string name="mobile_launch_glass_shadow">ظل زجاج</string>
+    <string name="mobile_launch_glass_shadow_desc">زرار التشغيل ونسخة زجاج بتطلع من وراه</string>
+    <string name="mobile_launch_trace">رسم</string>
+    <string name="mobile_launch_trace_desc">خط رفيع بيرسم زرار التشغيل، وبعدها بيتملى</string>
+    <string name="mobile_launch_pill">كبسولة</string>
+    <string name="mobile_launch_pill_desc">خرزة زجاج بتتمدد لكبسولة حوالي زرار التشغيل</string>
+    <string name="mobile_launch_ripple">موجة</string>
+    <string name="mobile_launch_ripple_desc">زرار التشغيل بيظهر وحلقة زجاج بتطلع منه</string>
+    <string name="mobile_launch_off">غير مفعّل</string>
+    <string name="mobile_launch_off_desc">بيفتح على الرئيسية على طول</string>
+    <string name="mobile_hype_title">اعمل Hype للفيديو ده</string>
+    <string name="mobile_hype_points">نقاط Hype</string>
     <string name="mobile_comments_title">التعليقات</string>
     <string name="mobile_comments_replies_title">الردود</string>
     <string name="mobile_comments_none">لا توجد تعليقات بعد</string>
@@ -129,6 +180,7 @@
     <string name="mobile_comments_sort_timed">بتوقيت</string>
     <string name="mobile_comments_sort_timed_hint">التعليقات التي تحتوي على توقيت فقط</string>
     <string name="mobile_comments_none_timed">لا توجد تعليقات تحتوي على توقيت</string>
+    <string name="mobile_comments_timed_welcome">👋 أهلًا في Timed. وإنت بتشاهد، التعليقات عن اللي بتشوفه بتظهر هنا. اللي بعده هييجي عند %1$s.</string>
     <string name="mobile_comments_sort_description">ترتيب التعليقات: %1$s</string>
     <string name="mobile_comments_close">إغلاق التعليقات</string>
     <string name="mobile_comments_back">الرجوع إلى التعليقات</string>
@@ -163,6 +215,9 @@
     <string name="mobile_comments_delete_message">سيتم حذفه لدى الجميع.</string>
     <string name="mobile_comments_delete_cancel">إلغاء</string>
     <string name="mobile_comments_deleted">تم حذف التعليق</string>
+    <string name="mobile_comments_edit">تعديل</string>
+    <string name="mobile_comments_edited">اتعدّل التعليق</string>
+    <string name="mobile_comments_edit_failed">مش قادرين نعدّل التعليق</string>
     <string name="mobile_comments_delete_failed">تعذّر حذف التعليق</string>
     <plurals name="mobile_comments_replies">
         <item quantity="zero">لا ردود (%1$d)</item>
@@ -175,11 +230,23 @@
     <string name="mobile_live_chat_entry">المحادثة المباشرة</string>
     <string name="mobile_live_chat_title">المحادثة المباشرة</string>
     <string name="mobile_live_chat_empty">في انتظار الرسائل…</string>
+    <string name="mobile_live_chat_filter">فلتر الدردشة</string>
+    <string name="mobile_live_chat_top">أهم الرسائل</string>
+    <string name="mobile_live_chat_top_summary">بيعرض أغلب الرسائل وبيسيب اللي شبهه سبام</string>
+    <string name="mobile_live_chat_all">كل الرسائل</string>
+    <string name="mobile_live_chat_all_summary">بيعرض كل رسالة، حتى اللي شبه السبام</string>
+    <string name="mobile_live_chat_gift">بعت هدية</string>
+    <string name="mobile_live_chat_name_copied">اتنسخ %1$s</string>
+    <string name="mobile_live_chat_latest">انط لأحدث رسالة</string>
+    <string name="mobile_live_chat_pin_hide">اخفي الرسالة المثبّتة</string>
     <string name="mobile_sheet_close">إغلاق</string>
     <string name="mobile_dialog_back">رجوع</string>
     <string name="mobile_dialog_unavailable">غير متاح على الهاتف بعد.</string>
     <string name="mobile_back">رجوع</string>
     <string name="mobile_search_hint">البحث عن فيديوهات</string>
+    <string name="mobile_channel_search">ابحث في القناة دي</string>
+    <string name="mobile_channel_search_hint">ابحث في القناة دي</string>
+    <string name="mobile_channel_search_close">اقفل البحث</string>
     <string name="mobile_search_button">بحث</string>
     <string name="mobile_search_voice">البحث الصوتي</string>
     <string name="mobile_search_insert">تعديل عبارة البحث</string>
@@ -228,6 +295,8 @@
     <string name="mobile_subs_all_channels">كل الاشتراكات</string>
     <string name="mobile_you_explore">استكشاف</string>
     <string name="mobile_you_library">المكتبة</string>
+    <string name="mobile_you_watch_later">المشاهدة لاحقًا</string>
+    <string name="mobile_you_liked_videos">الفيديوهات المعجب بيها</string>
     <string name="mobile_no_browser">لم يتم العثور على تطبيق لفتح هذا الرابط</string>
     <string name="mobile_add_device_title">إقران جهاز</string>
     <string name="mobile_add_device_done">تم</string>
@@ -247,13 +316,14 @@
     <string name="mobile_speed_normal">عادية</string>
     <string name="mobile_speed_more">المزيد من السرعات</string>
     <string name="mobile_speed_toast">سرعة التشغيل: %1$s</string>
+    <string name="mobile_frost_off_toast">الأزرار المثلّجة مش قادرة تضبّب الفيديو ده، فهي شفافة عليه</string>
     <string name="mobile_signin_title">تسجيل الدخول</string>
     <string name="mobile_signin_lead">اربط حسابك على Google للوصول إلى اشتراكاتك وقوائم التشغيل وسجلّ المشاهدة.</string>
     <string name="mobile_signin_step1_title">انقر على \u201cالمتابعة باستخدام Google\u201d</string>
     <string name="mobile_signin_step1_caption">تُفتح صفحة تسجيل الدخول إلى Google هنا مباشرةً.</string>
     <string name="mobile_signin_step2_title">اختر حسابك وامنح إذن الوصول</string>
-    <string name="mobile_signin_step2_caption">قد تذكر الصفحة تلفزيونًا أو جهازًا آخر \u2014 هذا طبيعي: يستخدم MeeTube طريقة تسجيل الدخول نفسها المستخدمة على التلفزيون، لذا لا تصل كلمة مرورك إلى التطبيق أبدًا.</string>
-    <string name="mobile_signin_step3_title">عُد إلى MeeTube</string>
+    <string name="mobile_signin_step2_caption">قد تذكر الصفحة تلفزيونًا أو جهازًا آخر \u2014 هذا طبيعي: يستخدم Zaylo طريقة تسجيل الدخول نفسها المستخدمة على التلفزيون، لذا لا تصل كلمة مرورك إلى التطبيق أبدًا.</string>
+    <string name="mobile_signin_step3_title">عُد إلى Zaylo</string>
     <string name="mobile_signin_step3_caption">يكتمل تسجيل الدخول تلقائيًا \u2014 لا يلزم إجراء آخر.</string>
     <string name="mobile_signin_code_label">سيعرض Google هذا الرمز \u2014 تأكّد من تطابقه:</string>
     <string name="mobile_signin_copy_hint">انقر على الرمز لنسخه</string>
@@ -271,6 +341,12 @@
     <string name="mobile_accounts_signed_out">الاستخدام بدون حساب</string>
     <string name="mobile_accounts_sign_out">تسجيل الخروج</string>
     <string name="mobile_accounts_add">إضافة حساب</string>
+    <string name="mobile_accounts_sign_in_again">سجّل الدخول تاني عشان تستخدمه في كل مكان</string>
+    <string name="mobile_accounts_sign_in_first">سجّل الدخول على %1$s الأول</string>
+    <string name="mobile_accounts_sign_in_again_title">سجّل الدخول تاني</string>
+    <string name="mobile_accounts_sign_in_again_why">لتجربة أحسن، Zaylo بقى فيه تسجيل دخول واحد بدل اتنين. سجّل الدخول تاني مرة واحدة، والتعليقات والدردشة المباشرة وMeeTune هيستخدموا حسابك كمان.</string>
+    <string name="mobile_accounts_sign_in_again_button">تسجيل الدخول</string>
+    <string name="mobile_accounts_close_in">اقفل (%1$d)</string>
     <string name="mobile_accounts_sign_out_title">هل تريد تسجيل الخروج؟</string>
     <string name="mobile_accounts_sign_out_confirm">ستتم إزالة %1$s من هذا الجهاز. يمكنك تسجيل الدخول مجددًا في أي وقت.</string>
     <string name="mobile_empty_signin_section">سجّل الدخول لعرض %1$s</string>
@@ -285,7 +361,7 @@
     <string name="mobile_empty_generic">لا يوجد ما يُعرض هنا بعد</string>
     <string name="mobile_empty_subscriptions">تظهر هنا فيديوهات القنوات التي تشترك فيها</string>
     <string name="mobile_empty_home_history_off">لا يعرض YouTube خلاصة الصفحة الرئيسية عندما يكون سجل المشاهدة متوقفًا في حسابك. فعّله من إعدادات سجل YouTube، وشاهد بعض الفيديوهات، ثم اسحب للتحديث.</string>
-    <string name="mobile_empty_my_videos">تظهر هنا فيديوهاتك العلنية. لا يتيح YouTube الفيديوهات الخاصة وغير المدرجة عبر طريقة تسجيل الدخول الخاصة بالتلفزيون التي يستخدمها MeeTube.</string>
+    <string name="mobile_empty_my_videos">تظهر هنا فيديوهاتك العلنية. لا يتيح YouTube الفيديوهات الخاصة وغير المدرجة عبر طريقة تسجيل الدخول الخاصة بالتلفزيون التي يستخدمها Zaylo.</string>
     <string name="mobile_empty_no_connection">لا يوجد اتصال. تحقّق من الشبكة وأعِد المحاولة.</string>
     <string name="mobile_page_load_error">تعذّر تحميل هذه الصفحة.</string>
     <string name="mobile_load_more_error">تعذّر تحميل المزيد.</string>
@@ -296,12 +372,19 @@
     <string name="pin_channel">تثبيت القناة في «أنت»</string>
     <string name="pinned_to_sidebar">تم التثبيت في «أنت»</string>
     <string name="unpin_from_sidebar">إلغاء التثبيت من «أنت»</string>
+    <string name="unpin_playlist">شيل من قوائم التشغيل المحفوظة</string>
     <string name="unpinned_from_sidebar">تم إلغاء التثبيت من «أنت»</string>
     <string name="subscribe_to_channel">اشتراك</string>
     <string name="unsubscribe_from_channel">إلغاء الاشتراك</string>
     <string name="subscribe_unsubscribe_from_channel">اشتراك أو إلغاء الاشتراك</string>
     <string name="share_link">مشاركة</string>
     <string name="mobile_you_pinned">المثبّتة</string>
+    <string name="mobile_you_pinned_channels">قنوات مثبّتة</string>
+    <string name="mobile_you_saved_playlists">قوائم تشغيل محفوظة</string>
+    <string name="mobile_playlist_save">احفظ قائمة التشغيل</string>
+    <string name="mobile_playlist_unsave">شيل من قوائم التشغيل المحفوظة</string>
+    <string name="mobile_playlist_saved">اتحفظت في أنت</string>
+    <string name="mobile_playlist_unsaved">اتشالت من قوائم التشغيل المحفوظة</string>
     <string name="pin_unpin_from_sidebar">تثبيت في «أنت»</string>
     <string name="mobile_settings_experimental">تجريبية</string>
     <string name="mobile_settings_gestures">الإيماءات</string>
@@ -313,6 +396,10 @@
     <string name="mobile_settings_gesture_volume_summary">لأعلى أو لأسفل على يمين الفيديو في وضع ملء الشاشة</string>
     <string name="mobile_settings_gesture_seek">السحب للتقديم والترجيع</string>
     <string name="mobile_settings_gesture_seek_summary">اسحب أفقيًا على الفيديو</string>
+    <string name="mobile_settings_gesture_hold_speed">اضغط مطوّل لسرعة 2x</string>
+    <string name="mobile_settings_gesture_hold_speed_summary">اضغط مطوّل على الفيديو يشغّله أسرع</string>
+    <string name="mobile_settings_auto_fullscreen">افتح الفيديوهات على شاشة كاملة</string>
+    <string name="mobile_settings_auto_fullscreen_summary">الفيديو العريض بيتحوّل أفقي أول ما يبدأ</string>
     <string name="mobile_settings_double_tap_seek">النقر مرتين للتقديم والترجيع</string>
     <string name="subscribed_to_channel">تم الاشتراك</string>
     <string name="unsubscribed_from_channel">تم إلغاء الاشتراك</string>
@@ -339,6 +426,9 @@
     <string name="mobile_cast_direct_load_failed">تعذّر تجهيز هذا الفيديو للبث المباشر إلى الجهاز</string>
     <string name="mobile_cast_direct_no_wifi">يتطلّب البث المباشر إلى الجهاز اتصال الهاتف والتلفزيون بشبكة Wi-Fi نفسها</string>
     <string name="mobile_cast_link_code">الربط باستخدام رمز التلفزيون</string>
+    <string name="mobile_cast_car">العربية</string>
+    <string name="mobile_cast_car_subtitle">MeeTune بيكمل في العربية</string>
+    <string name="mobile_cast_car_playing">بيشتغل في العربية</string>
     <string name="mobile_cast_link_code_subtitle">يعمل مع YouTube وMeeTube TV / SmartTube TV</string>
     <string name="mobile_cast_code_hint">رمز من 12 رقمًا</string>
     <string name="mobile_cast_code_title">ربط التلفزيون</string>
@@ -417,6 +507,14 @@
     <string name="mobile_download_unavailable">لا يمكن تنزيل هذا الفيديو</string>
     <string name="mobile_download_unavailable_live">لا يمكن تنزيل فيديوهات البث المباشر</string>
     <string name="mobile_download_audio_only">الصوت فقط</string>
+    <string name="mobile_download_part">نزّل جزء</string>
+    <string name="mobile_download_part_description">اختار منين يبدأ وفين يخلص</string>
+    <string name="mobile_download_part_start">البداية</string>
+    <string name="mobile_download_part_end">النهاية</string>
+    <string name="mobile_download_part_next">التالي</string>
+    <string name="mobile_download_part_invalid">استخدم أوقات زي 1:30، والنهاية بعد البداية</string>
+    <string name="mobile_download_part_title">نزّل %1$s</string>
+    <string name="mobile_download_part_note">الجزء ده بس هو اللي هيتنزّل. فوق 1080p، الفيديو كله بيتنزّل الأول وبعدها بيتقص.</string>
     <string name="mobile_download_already">تم تنزيله من قبل</string>
     <string name="mobile_download_state_queued">في انتظار التنزيل</string>
     <string name="mobile_download_state_downloading">جارٍ التنزيل · %1$d%% · %2$s من %3$s</string>
@@ -424,6 +522,9 @@
     <string name="mobile_download_time_left">متبقٍ %1$s</string>
     <string name="mobile_download_state_processing">جارٍ الإنهاء…</string>
     <string name="mobile_download_error_generic">تعذّر التنزيل. انقر لإعادة المحاولة.</string>
+    <string name="mobile_download_error_space">مفيش مساحة كفاية تحفظه. فرّغ شوية مساحة وانقر تحاول تاني.</string>
+    <string name="mobile_download_error_save">اتنزّل، بس حفظ الفيديو فشل (%1$s). انقر تحاول تاني.</string>
+    <string name="mobile_download_error_detail">التنزيل فشل (%1$s). انقر تحاول تاني.</string>
     <string name="mobile_download_error_link">انتهت صلاحية رابط التنزيل. انقر لإعادة المحاولة.</string>
     <string name="mobile_download_done_title">اكتمل التنزيل</string>
     <string name="mobile_download_open_folder">فتح في المجلد</string>
@@ -458,13 +559,13 @@
     <string name="mobile_download_channel_name">التنزيلات</string>
     <string name="mobile_download_channel_desc">تقدّم تنزيل الفيديوهات</string>
     <string name="mobile_update_checking">جارٍ البحث عن تحديثات…</string>
-    <string name="mobile_update_up_to_date">أنت تستخدم أحدث إصدار من MeeTube</string>
+    <string name="mobile_update_up_to_date">أنت تستخدم أحدث إصدار من Zaylo</string>
     <string name="mobile_update_version">الإصدار %1$s</string>
     <string name="mobile_update_check_failed_title">تعذّر البحث عن تحديثات</string>
     <string name="mobile_update_check_failed_body">تحقّق من اتصالك وأعِد المحاولة.</string>
     <string name="mobile_update_available_title">يتوفّر تحديث</string>
-    <string name="mobile_update_app_version">MeeTube %1$s</string>
-    <string name="mobile_update_app_version_size">MeeTube %1$s · %2$s</string>
+    <string name="mobile_update_app_version">Zaylo %1$s</string>
+    <string name="mobile_update_app_version_size">Zaylo %1$s · %2$s</string>
     <string name="mobile_update_metered">أنت تستخدم بيانات الجوّال.</string>
     <string name="mobile_update_whats_new_in">الجديد في %1$s</string>
     <string name="mobile_update_release_notes">ملاحظات الإصدار الكاملة</string>
@@ -478,41 +579,108 @@
     <string name="mobile_update_progress">%1$s من %2$s</string>
     <string name="mobile_update_cancel">إلغاء</string>
     <string name="mobile_update_download_failed_title">لم يكتمل التنزيل</string>
-    <string name="mobile_update_download_failed_body">أعِد المحاولة، أو احصل على MeeTube %1$s من GitHub.</string>
+    <string name="mobile_update_download_failed_body">أعِد المحاولة، أو احصل على Zaylo %1$s من GitHub.</string>
     <string name="mobile_update_install_failed_title">تعذّر فتح أداة التثبيت</string>
     <string name="mobile_update_github">فتح GitHub</string>
     <string name="mobile_update_try_again">إعادة المحاولة</string>
     <string name="mobile_update_ready_title">جاهز للتثبيت</string>
     <string name="mobile_update_install">تثبيت</string>
-    <string name="mobile_update_permission_title">السماح لـ MeeTube بتثبيت التحديثات</string>
+    <string name="mobile_update_permission_title">السماح لـ Zaylo بتثبيت التحديثات</string>
     <string name="mobile_update_permission_body">يطلب Android هذا الإذن مرة واحدة. في الشاشة التالية، فعّل “السماح من هذا المصدر”، ثم عُد إلى التطبيق ليُثبّت التحديث فورًا.</string>
     <string name="mobile_update_open_settings">فتح الإعدادات</string>
     <string name="mobile_update_not_now">ليس الآن</string>
     <string name="mobile_update_done">تم</string>
     <string name="mobile_update_whats_new">الجديد</string>
-    <string name="mobile_update_updated">تم التحديث إلى MeeTube %1$s</string>
+    <string name="mobile_update_updated">تم التحديث إلى Zaylo %1$s</string>
     <string name="mobile_update_downloaded">تم تنزيل التحديث</string>
     <string name="mobile_update_row_available">يتوفّر تحديث</string>
     <string name="mobile_update_row_downloading">جارٍ تنزيل التحديث</string>
-    <string name="mobile_update_row_downloading_percent">MeeTube %1$s · %2$d%%</string>
+    <string name="mobile_update_row_downloading_percent">Zaylo %1$s · %2$d%%</string>
     <string name="mobile_update_row_ready">التحديث جاهز للتثبيت</string>
     <string name="mobile_update_channel_name">تحديثات التطبيق</string>
-    <string name="mobile_update_channel_desc">تنزيل تحديث MeeTube</string>
+    <string name="mobile_update_channel_desc">تنزيل تحديث Zaylo</string>
+    <string name="mobile_new_uploads_channel">فيديوهات جديدة</string>
+    <string name="mobile_new_uploads_channel_desc">فيديوهات جديدة من القنوات اللي مشترك فيها</string>
+    <plurals name="mobile_new_uploads_summary">
+        <item quantity="zero">مفيش فيديوهات جديدة النهاردة</item>
+        <item quantity="one">فيديو جديد النهاردة</item>
+        <item quantity="two">فيديوهين جداد النهاردة</item>
+        <item quantity="few">%d فيديوهات جديدة النهاردة</item>
+        <item quantity="many">%d فيديو جديد النهاردة</item>
+        <item quantity="other">%d فيديو جديد النهاردة</item>
+    </plurals>
+    <string name="mobile_channel_bell">إشعارات القناة دي</string>
+    <string name="mobile_channel_bell_on">الإشعارات مفتوحة للقناة دي</string>
+    <string name="mobile_channel_bell_off">الإشعارات مقفولة للقناة دي</string>
+    <string name="mobile_channel_bell_on_done">هتوصلك إشعارات بفيديوهات جديدة من %1$s</string>
+    <string name="mobile_channel_bell_off_done">مفيش إشعارات تانية من %1$s</string>
+    <string name="mobile_channel_bell_on_master_off">إشعارات الفيديوهات الجديدة مقفولة في الإعدادات</string>
+    <string name="mobile_channel_bell_turn_on">شغّل</string>
+    <string name="mobile_update_notify_channel">إصدارات جديدة</string>
+    <string name="mobile_update_notify_channel_desc">لما يطلع إصدار جديد من Zaylo</string>
+    <string name="mobile_update_notify_title">في تحديث جديد ✨</string>
+    <string name="mobile_update_notify_text">Zaylo %1$s وصل. انقر تشوف الجديد</string>
+    <string name="mobile_update_notify_love">اتعمل بحب وكام ليلة من غير نوم. لو MeeTube مخلّي يومك أحسن شوية، فنجان قهوة ☕ بيخلّيه يكمل. من غير أي ضغط ❤️</string>
     <string name="mobile_theme">المظهر</string>
     <string name="mobile_theme_system">الإعداد التلقائي للنظام</string>
     <string name="mobile_theme_light">فاتح</string>
     <string name="mobile_theme_dark">داكن</string>
-    <string name="mobile_about_star">امنح MeeTube نجمة على GitHub</string>
+    <string name="mobile_about_star">امنح Zaylo نجمة على GitHub</string>
     <string name="mobile_about_star_desc">مجاني ومفتوح المصدر. تساعد النجمة الآخرين في العثور عليه</string>
-    <string name="mobile_about_share">مشاركة MeeTube</string>
+    <string name="mobile_about_share">مشاركة Zaylo</string>
     <string name="mobile_about_share_desc">أرسِل الرابط إلى شخص قد يعجبه التطبيق</string>
-    <string name="mobile_about_share_text">MeeTube — تطبيق YouTube للهواتف، مبني على SmartTube: %1$s</string>
+    <string name="mobile_about_share_text">Zaylo — تطبيق YouTube للهواتف، مبني على SmartTube: %1$s</string>
     <string name="mobile_about_made_by">من تطوير %1$s</string>
     <string name="mobile_about_star_short">نجمة</string>
     <string name="mobile_about_share_short">مشاركة</string>
     <string name="mobile_about_log_short">إرسال السجلّ</string>
+    <string name="mobile_report_heading">بلّغ Zaylo</string>
+    <string name="mobile_report_bug">مشكلة</string>
+    <string name="mobile_report_idea">فكرة</string>
+    <string name="mobile_report_title">العنوان (اختياري)</string>
+    <string name="mobile_report_what_happened">إيه اللي حصل؟</string>
+    <string name="mobile_report_what_idea">عايز Zaylo يعمل إيه؟</string>
+    <string name="mobile_report_video">لينك الفيديو (اختياري)</string>
+    <string name="mobile_report_how_use">هتستخدمه إزاي؟ (اختياري)</string>
+    <string name="mobile_report_phone">ضيف تفاصيل الهاتف</string>
+    <string name="mobile_report_open">افتح على GitHub</string>
+    <string name="mobile_report_needs_text">احكيلنا شوية الأول</string>
+    <string name="mobile_report_log_title">سجلّ التشخيص</string>
+    <string name="mobile_report_log_desc">لينكات GitHub مش بتحمل ملفات. شارك السجلّ، وبعدها ارفقه في البلاغ.</string>
+    <string name="mobile_report_log_share">شارك ملف السجلّ</string>
+    <string name="mobile_report_copy">نسخ</string>
+    <string name="mobile_report_copied">اتنسخ البلاغ</string>
+    <string name="mobile_report_no_browser">مفيش متصفح يفتح GitHub</string>
     <string name="mobile_about_creator">المطوّر</string>
     <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> meetube --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
+    <string name="mobile_stats_today">اليوم</string>
+    <string name="mobile_stats_hero_label">في Zaylo النهاردة</string>
+    <string name="mobile_stats_videos">الفيديوهات</string>
+    <string name="mobile_stats_week_title">آخر 7 أيام · %1$s</string>
+    <string name="mobile_stats_tap">انقر على عمود تشوف اليوم ده</string>
+    <string name="mobile_stats_avg">المتوسط اليومي</string>
+    <string name="mobile_stats_watched">اتشاهد</string>
+    <string name="mobile_stats_day">%1$s: %2$s في Zaylo، %3$s مشاهدة، %4$s فيديو</string>
+    <string name="mobile_stats_storage_header">إحصائياتك</string>
+    <string name="mobile_stats_delete">امسح إحصائياتي</string>
+    <string name="mobile_stats_delete_confirm">تمسح إحصائياتك؟</string>
+    <string name="mobile_stats_delete_body">الوقت اللي قعدته ووقت المشاهدة وعدد الفيديوهات، لكل يوم. هتبدأ من الصفر تاني.</string>
+    <string name="mobile_stats_private">إحصائياتك (الوقت في Zaylo ووقت المشاهدة والفيديوهات اللي بدأتها) بتتحفظ على الهاتف ده بس. مش بتترفع ولا بتتشارك أبدًا: مفيش بيانات بتطلع من جهازك.</string>
+    <string name="mobile_stats_on_device">🔒 على الهاتف ده بس. مفيش حاجة بتطلع من جهازك.</string>
+    <plurals name="mobile_stats_delete_summary">
+        <item quantity="zero">مفيش أيام محفوظة على الهاتف ده</item>
+        <item quantity="one">يوم واحد محفوظ على الهاتف ده</item>
+        <item quantity="two">يومين محفوظين على الهاتف ده</item>
+        <item quantity="few">%d أيام محفوظة على الهاتف ده</item>
+        <item quantity="many">%d يوم محفوظ على الهاتف ده</item>
+        <item quantity="other">%d يوم محفوظ على الهاتف ده</item>
+    </plurals>
+    <string name="mobile_about_tv_badge">جديد</string>
+    <string name="mobile_about_tv_title">MeeTube TV وصل 📺</string>
+    <string name="mobile_about_tv_text">كل اللي بتحبه هنا، دلوقتي على الشاشة الكبيرة. شريط جانبي زجاج، وشورتس بتلمع في كروتها، وتسجيل دخول بكود. الكنبة بتنده عليك.</string>
+    <string name="mobile_about_tv_button">ثبّته على تلفزيوني</string>
+    <string name="mobile_about_tv_repo">⭐ اعمل نجمة على GitHub، أو نزّل الـAPK بنفسك</string>
+    <string name="mobile_about_tv_shot">الرئيسية بتاعة MeeTube TV على التلفزيون</string>
     <string name="mobile_about_reporters">المبلّغون عن المشاكل</string>
     <string name="mobile_about_reporters_summary">شكرًا لجميع المبلّغين عن المشاكل</string>
     <string name="mobile_about_reporters_note">شكرًا لكل من فتح بلاغًا. ساعد كل بلاغ وكل اقتراح في تحسين MeeTube.</string>
@@ -531,6 +699,14 @@
     <string name="mobile_about_contributors_code">البرمجة والترجمة</string>
     <string name="mobile_about_contributors_built_on">مبني على</string>
     <string name="mobile_about_credit_zh_tw">الترجمة الصينية التقليدية (#14)</string>
+    <string name="mobile_about_credit_ru">الترجمة الروسية (#194)</string>
+    <string name="mobile_about_credit_tr">الترجمة التركية (#569)</string>
+    <string name="mobile_about_credit_zh_cn">الترجمة الصينية المبسّطة (#594)</string>
+    <string name="mobile_about_credit_lyrics">كلمات أغاني بتلتف على مقاس الشاشة، وإصلاح قائمة التنزيل (#584، #560)</string>
+    <string name="mobile_about_credit_vi">الترجمة الفيتنامية وسجلّ التغييرات (#315)</string>
+    <string name="mobile_about_credit_signin">إصلاح تسجيل دخول حساب الويب في المناطق اللي يوتيوب بيرفضها (#422)</string>
+    <string name="mobile_about_credit_storage">كاش أصغر على الهواتف اللي مساحتها أو ذاكرتها قليلة (#434)</string>
+    <string name="mobile_about_credit_icons">أيقونات CRT أحمر وChrome Play وPixel Play وليلة نجوم وGTA VI (#193)</string>
     <string name="mobile_about_credit_smarttube">SmartTube: المشغّل وخدمات YouTube الخلفية التي يعتمد عليها MeeTube</string>
     <string name="mobile_about_credit_newtube">NewTube: تطبيق الهاتف الذي نشأ منه MeeTube</string>
     <string name="mobile_about_credit_backdrop">Backdrop: عدسة الزجاج السائل على الأشرطة</string>
@@ -546,8 +722,114 @@
     <string name="mobile_greet_afternoon">طاب نهارك</string>
     <string name="mobile_greet_evening">مساء الخير</string>
     <string name="mobile_greet_night">ليلة سعيدة</string>
+    <string-array name="mobile_greet_quotes">
+        <item>«سر التقدّم هو إنك تبدأ.»\nمارك توين</item>
+        <item>«العمل اللي بيخلص أحسن من الكلام الحلو.»\nبنجامين فرانكلين</item>
+        <item>«مش مهم السرعة اللي بتمشي بيها، المهم إنك ماتوقفش.»\nكونفوشيوس</item>
+        <item>«رحلة الألف ميل بتبدأ بخطوة.»\nلاو تسو</item>
+        <item>«البساطة هي قمة الرقي.»\nليوناردو دافنشي</item>
+        <item>«كن نفسك؛ كل واحد تاني مشغول.»\nأوسكار وايلد</item>
+        <item>«أيًا كان اللي إنت عليه، خليك شاطر فيه.»\nأبراهام لينكولن</item>
+        <item>«في نص الصعوبة بتظهر الفرصة.»\nألبرت أينشتاين</item>
+        <item>«معرفة نفسك بداية كل حكمة.»\nأرسطو</item>
+        <item>«السعادة بتعتمد علينا إحنا.»\nأرسطو</item>
+        <item>«أحسن طريق للخروج هو إنك تعدّي.»\nروبرت فروست</item>
+        <item>«مفيش حاجة هتشتغل غير لما تشتغل إنت.»\nمايا أنجيلو</item>
+        <item>«خليك جعان، خليك مجنون.»\nستيف جوبز</item>
+        <item>«الحياة هي اللي بيحصل وإنت مشغول بتخطط لحاجات تانية.»\nجون لينون</item>
+        <item>«اتصرف كأن اللي بتعمله بيفرق. وهو فعلًا بيفرق.»\nويليام جيمس</item>
+        <item>«اتأمل جمال الحياة.»\nماركوس أوريليوس</item>
+        <item>«بلاش تضيّع وقت في الكلام عن الراجل الكويس، خليك واحد.»\nماركوس أوريليوس</item>
+        <item>«الحظ هو اللي بيحصل لما التحضير يقابل الفرصة.»\nسينيكا</item>
+        <item>«وإحنا مستنيين الحياة، الحياة بتعدّي.»\nسينيكا</item>
+        <item>«بتخيب كل تسديدة مابتضربهاش.»\nوين ريتزكي</item>
+        <item>«حوّل جراحك لحكمة.»\nأوبرا وينفري</item>
+        <item>«مش كل اللي بيتوهوا تايهين.»\nج. ر. ر. تولكين</item>
+        <item>«الطريق الوحيد إنك تعمل شغل عظيم هو إنك تحب اللي بتعمله.»\nستيف جوبز</item>
+        <item>«شوية شوية، الواحد بيسافر بعيد.»\nج. ر. ر. تولكين</item>
+        <item>«لو إنت ماشي في جهنم، كمّل مشي.»\nوينستون تشرشل</item>
+        <item>«اعمل اللي تقدر عليه، باللي معاك، في المكان اللي إنت فيه.»\nثيودور روزفلت</item>
+        <item>«اللي بنفكر فيه، بنبقى عليه.»\nبوذا</item>
+        <item>«كل لحظة بداية جديدة.»\nت. س. إليوت</item>
+    </string-array>
+    <string name="mobile_focus_idle">مؤقّت · %d دقيقة</string>
+    <string name="mobile_focus_running">مؤقّت · %s</string>
+    <string name="mobile_focus_start">ابدأ المؤقّت</string>
+    <string name="mobile_focus_stop">وقّف المؤقّت</string>
+    <string name="mobile_focus_started">المؤقّت شغال: %d دقيقة. هجيلك.</string>
+    <string name="mobile_focus_title">كسبان يا ابني؟</string>
+    <plurals name="mobile_focus_message">
+        <item quantity="zero">%d دقيقة خلصوا. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+        <item quantity="one">الدقيقة بتاعتك خلصت. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+        <item quantity="two">الدقيقتين خلصوا. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+        <item quantity="few">%d دقايق خلصوا. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+        <item quantity="many">%d دقيقة خلصوا. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+        <item quantity="other">%d دقيقة خلصوا. وقت التركيز. الفيديوهات هتفضل هنا، أوعدك.</item>
+    </plurals>
+    <string name="mobile_focus_win">أيوه، بركّز</string>
+    <string name="mobile_focus_snooze">5 دقايق كمان</string>
+    <string name="mobile_focus_won">ده ابني. روح كسّب.</string>
+    <string name="mobile_focus_snoozed">5 دقايق. بعدّها.</string>
+    <string name="mobile_focus_snoozed_again">تاني؟ ماشي، آخر 5. غالبًا.</string>
+    <string name="mobile_focus_custom_title">مؤقّت مخصص</string>
+    <string name="mobile_focus_custom_hint">دقايق (من 1 لـ 600)</string>
     <string name="mobile_shorts_clean_on">الأزرار مخفية. اضغط مطولًا لإعادتها</string>
     <string name="mobile_shorts_clean_off">عادت الأزرار. اضغط مطولًا لإخفائها</string>
     <string name="mobile_shorts_clean_tip">نصيحة: اضغط مطولًا على أي Short لإخفاء أزراره</string>
+    <string name="mobile_player_most_replayed">الأكتر تكرارًا</string>
+    <string name="mobile_download_subtitles">الترجمة</string>
+    <string name="mobile_download_subtitles_off">غير مفعّل</string>
+    <string name="mobile_download_subtitles_current">المختار</string>
+    <string name="mobile_widget_now_playing">قيد التشغيل الآن</string>
+    <string name="widget_now_playing_desc">اللي شغال، مع أزراره</string>
+    <string name="widget_nothing_playing">مفيش حاجة شغالة. انقر تفتح</string>
+    <string name="widget_previous">السابق</string>
+    <string name="widget_play_pause">تشغيل أو إيقاف مؤقت</string>
+    <string name="widget_next">التالي</string>
+    <string name="mobile_widget_quick_actions">إجراءات سريعة</string>
+    <string name="widget_quick_actions_desc">أسرع طريق تبحث وتفتح Zaylo</string>
+    <string name="widget_search_hint">ابحث في Zaylo</string>
+    <string name="widget_voice">البحث الصوتي</string>
+    <string name="mobile_settings_you_nav_avatar">صورة الحساب على تاب أنت</string>
+    <string name="mobile_settings_you_nav_avatar_summary">الشريط السفلي بيعرض صورة حسابك مكان أيقونة أنت</string>
+    <string name="mobile_settings_you_hide_email">اخفي الإيميل</string>
+    <string name="mobile_settings_you_hide_email_summary">اسمك بس هو اللي يظهر فوق في أنت</string>
+    <string name="mobile_ask">اسأل</string>
+    <string name="mobile_ask_title">اسأل عن الفيديو ده</string>
+    <string name="mobile_ask_note">الذكاء الاصطناعي بيغلط، فاتأكد من الإجابة.</string>
+    <string name="mobile_ask_hint">اسأل سؤال…</string>
+    <string name="mobile_ask_send">ابعت</string>
+    <string name="mobile_ask_summarize">لخّص الفيديو</string>
+    <string name="mobile_ask_summarize_prompt">لخّص الفيديو.</string>
+    <string name="mobile_ask_points">إيه أهم النقاط؟</string>
+    <string name="mobile_ask_summarize_in">لخّص بـ %1$s</string>
+    <string name="mobile_ask_summarize_in_prompt">لخّص الفيديو بـ %1$s.</string>
+    <string name="mobile_ask_save">احفظ الدردشة دي مع الفيديو</string>
+    <string name="mobile_ask_unsave">شيل الدردشة المحفوظة</string>
+    <string name="mobile_ask_saved">الدردشة اتحفظت مع الفيديو ده</string>
+    <string name="mobile_ask_unsaved">اتشالت الدردشة المحفوظة</string>
+    <string name="mobile_ask_thinking">بيفكر…</string>
+    <string name="mobile_ask_failed">Gemini مردّش. اتأكد من الاتصال وجرّب تاني.</string>
+    <string name="mobile_ask_bad_key">مفتاح Gemini ده ماشتغلش. الصق مفتاح جديد في الإعدادات › متقدم › مفتاح Gemini API.</string>
+    <string name="mobile_ask_busy">حد Gemini المجاني خلص دلوقتي. جرّب تاني بعد دقيقة.</string>
+    <string name="mobile_ask_setup">الإجابات بتيجي من Gemini بمفتاح API مجاني بتاعك. جيب واحد من Google AI Studio، وبعدها الصقه تحت.</string>
+    <string name="mobile_ask_get_key">جيب مفتاح مجاني</string>
+    <string name="mobile_ask_key_hint">الصق مفتاح Gemini API بتاعك</string>
+    <string name="mobile_notifications_title">الإشعارات</string>
+    <string name="mobile_notifications_all">الكل</string>
+    <string name="mobile_notifications_comments">التعليقات</string>
+    <string name="mobile_notifications_mentions">الإشارات</string>
+    <string name="mobile_notifications_today">اليوم</string>
+    <string name="mobile_notifications_week">هذا الأسبوع</string>
+    <string name="mobile_notifications_older">الأقدم</string>
+    <string name="mobile_notifications_empty">مفيش إشعارات هنا لسه</string>
+    <string name="mobile_notifications_signin">سجّل الدخول على يوتيوب من الويب عشان تشوف إشعاراتك</string>
+    <string name="mobile_notifications_account_note">الإشعارات هنا بتتقرأ بحساب الويب ده</string>
+    <string name="mobile_notifications_history">سجلّ الإشعارات</string>
+    <string name="mobile_notifications_new_videos">فيديوهات جديدة</string>
+    <string name="mobile_notifications_history_clear">حذف الكل</string>
+    <string name="mobile_notifications_history_clear_confirm">تمسح كل سجلّ الإشعارات؟</string>
+    <string name="mobile_notifications_history_empty">مفيش إشعارات فايتة. الفيديوهات الجديدة اللي Zaylo بلّغك بيها بتفضل هنا يوم.</string>
+    <string name="mobile_notifications_history_deleted">اتشال من السجلّ</string>
     <string name="mobile_mini_needs_keep_activities">يحتاج المشغل المصغر إلى إيقاف خيار عدم الاحتفاظ بالأنشطة في خيارات المطور</string>
 </resources>

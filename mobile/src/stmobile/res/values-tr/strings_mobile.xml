@@ -163,10 +163,10 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Yorumlar</string>
     <string name="mobile_settings_card_style">Kart stili</string>
-    <string name="mobile_you_support">MeeTube’u destekle</string>
+    <string name="mobile_you_support">Zaylo’u destekle</string>
     <string name="mobile_card_style_plain">Sade</string>
     <string name="mobile_card_style_plain_desc">Siyah zemin üzerinde cam kenarlık ve belli belirsiz bir cam efekti</string>
-    <string name="mobile_card_style_minimal">Sade MeeTube</string>
+    <string name="mobile_card_style_minimal">Sade Zaylo</string>
     <string name="mobile_card_style_minimal_desc">Sağ üstte hafif bir vurgu parıltısı, sağ alt kenarda sıcak bir ton</string>
     <string name="mobile_card_style_ember">Köşede kor</string>
     <string name="mobile_card_style_ember_desc">Siyaha yakın zemin üzerinde sağ alt köşede vurgu renginde tek bir ışık</string>
@@ -367,7 +367,7 @@
     <string name="mobile_signin_step1_caption">Google giriş sayfası burada açılır.</string>
     <string name="mobile_signin_step2_title">Hesabınızı seçin ve erişime izin verin</string>
     <string name="mobile_signin_step2_caption">Sayfada TV’den söz edilebilir, bu normal. Bu giriş canlı sohbet, gönderiler ve yorumlar için de geçerli.</string>
-    <string name="mobile_signin_step3_title">MeeTube’a dönün</string>
+    <string name="mobile_signin_step3_title">Zaylo’a dönün</string>
     <string name="mobile_signin_step3_caption">Giriş kendiliğinden tamamlanır. Başka bir şey yapmanıza gerek yok.</string>
     <string name="mobile_signin_code_label">Google bu kodu gösterecek. Kodun eşleştiğini kontrol edin:</string>
     <string name="mobile_signin_copy_hint">Kopyalamak için koda dokunun</string>
@@ -390,7 +390,7 @@
     <string name="mobile_accounts_sign_in_again">Hesabınızı her yerde kullanmak için yeniden giriş yapın</string>
     <string name="mobile_accounts_sign_in_first">Önce %1$s hesabına giriş yapın</string>
     <string name="mobile_accounts_sign_in_again_title">Yeniden giriş yap</string>
-    <string name="mobile_accounts_sign_in_again_why">MeeTube’da artık iki ayrı giriş yerine tek giriş var. Bir kez daha giriş yapınca yorumlar, canlı sohbet ve MeeTune da hesabınızı kullanır.</string>
+    <string name="mobile_accounts_sign_in_again_why">Zaylo’da artık iki ayrı giriş yerine tek giriş var. Bir kez daha giriş yapınca yorumlar, canlı sohbet ve MeeTune da hesabınızı kullanır.</string>
     <string name="mobile_accounts_sign_in_again_button">Giriş yap</string>
     <string name="mobile_accounts_close_in">Kapat (%1$d)</string>
     <string name="mobile_accounts_sign_out_title">Çıkış yapılsın mı?</string>
@@ -411,7 +411,7 @@
     <string name="mobile_empty_generic">Burada henüz gösterilecek bir şey yok</string>
     <string name="mobile_empty_subscriptions">Abone olduğunuz kanalların videoları burada görünür</string>
     <string name="mobile_empty_home_history_off">İzleme geçmişi kapalıyken YouTube Ana Sayfa’da video göstermez. YouTube geçmiş ayarlarından geçmişi açın, birkaç video izleyin ve yenilemek için aşağı çekin.</string>
-    <string name="mobile_empty_my_videos">Herkese açık yüklemeleriniz burada görünür. YouTube, MeeTube’un kullandığı TV oturumunda gizli ve liste dışı videoları göstermez.</string>
+    <string name="mobile_empty_my_videos">Herkese açık yüklemeleriniz burada görünür. YouTube, Zaylo’un kullandığı TV oturumunda gizli ve liste dışı videoları göstermez.</string>
     <!-- Same empty state, but the device has no working network: say so instead of blaming the feed. -->
     <string name="mobile_empty_no_connection">Bağlantı yok. Ağa bağlı olduğunuzu kontrol edip tekrar deneyin.</string>
     <!-- Channel / uploads / playlist pages (MobileChannel*Activity): the first page failed with a
@@ -641,13 +641,13 @@
     <!-- NEWTUBE(update-flow): the update sheet (Settings > About > Check for updates, the You tab's
          update row) and the notices around it. -->
     <string name="mobile_update_checking">Güncellemeler kontrol ediliyor…</string>
-    <string name="mobile_update_up_to_date">MeeTube güncel</string>
+    <string name="mobile_update_up_to_date">Zaylo güncel</string>
     <string name="mobile_update_version">Sürüm %1$s</string>
     <string name="mobile_update_check_failed_title">Güncellemeler kontrol edilemedi</string>
     <string name="mobile_update_check_failed_body">Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="mobile_update_available_title">Güncelleme var</string>
-    <string name="mobile_update_app_version">MeeTube %1$s</string>
-    <string name="mobile_update_app_version_size">MeeTube %1$s · %2$s</string>
+    <string name="mobile_update_app_version">Zaylo %1$s</string>
+    <string name="mobile_update_app_version_size">Zaylo %1$s · %2$s</string>
     <string name="mobile_update_metered">Mobil veri kullanıyorsunuz.</string>
     <string name="mobile_update_whats_new_in">%1$s sürümündeki yenilikler</string>
     <string name="mobile_update_release_notes">Tüm sürüm notları</string>
@@ -661,26 +661,26 @@
     <string name="mobile_update_progress">%1$s / %2$s</string>
     <string name="mobile_update_cancel">İptal et</string>
     <string name="mobile_update_download_failed_title">İndirme tamamlanamadı</string>
-    <string name="mobile_update_download_failed_body">Tekrar deneyin veya MeeTube %1$s sürümünü GitHub’dan indirin.</string>
+    <string name="mobile_update_download_failed_body">Tekrar deneyin veya Zaylo %1$s sürümünü GitHub’dan indirin.</string>
     <string name="mobile_update_install_failed_title">Yükleyici açılamadı</string>
     <string name="mobile_update_github">GitHub’ı aç</string>
     <string name="mobile_update_try_again">Tekrar dene</string>
     <string name="mobile_update_ready_title">Yüklemeye hazır</string>
     <string name="mobile_update_install">Yükle</string>
-    <string name="mobile_update_permission_title">MeeTube’un güncelleme yüklemesine izin verin</string>
+    <string name="mobile_update_permission_title">Zaylo’un güncelleme yüklemesine izin verin</string>
     <string name="mobile_update_permission_body">Android bunu bir kez sorar. Sonraki ekranda “Bu kaynaktan izin ver” seçeneğini açıp geri dönün. Güncelleme hemen yüklenir.</string>
     <string name="mobile_update_open_settings">Ayarları aç</string>
     <string name="mobile_update_not_now">Şimdi değil</string>
     <string name="mobile_update_done">Bitti</string>
     <string name="mobile_update_whats_new">Yenilikler</string>
-    <string name="mobile_update_updated">MeeTube %1$s sürümüne güncellendi</string>
+    <string name="mobile_update_updated">Zaylo %1$s sürümüne güncellendi</string>
     <string name="mobile_update_downloaded">Güncelleme indirildi</string>
     <string name="mobile_update_row_available">Güncelleme var</string>
     <string name="mobile_update_row_downloading">Güncelleme indiriliyor</string>
-    <string name="mobile_update_row_downloading_percent">MeeTube %1$s · %2$d%%</string>
+    <string name="mobile_update_row_downloading_percent">Zaylo %1$s · %2$d%%</string>
     <string name="mobile_update_row_ready">Güncelleme yüklemeye hazır</string>
     <string name="mobile_update_channel_name">Uygulama güncellemeleri</string>
-    <string name="mobile_update_channel_desc">MeeTube güncellemesi indiriliyor</string>
+    <string name="mobile_update_channel_desc">Zaylo güncellemesi indiriliyor</string>
     <string name="mobile_new_uploads_channel">Yeni yüklemeler</string>
     <string name="mobile_new_uploads_channel_desc">Abone olduğunuz kanallardaki yeni videolar</string>
     <plurals name="mobile_new_uploads_summary">
@@ -696,9 +696,9 @@
     <string name="mobile_channel_bell_on_master_off">Yeni video bildirimleri Ayarlar’da kapalı</string>
     <string name="mobile_channel_bell_turn_on">Aç</string>
     <string name="mobile_update_notify_channel">Yeni sürümler</string>
-    <string name="mobile_update_notify_channel_desc">Yeni bir MeeTube sürümü yayımlandığında</string>
+    <string name="mobile_update_notify_channel_desc">Yeni bir Zaylo sürümü yayımlandığında</string>
     <string name="mobile_update_notify_title">Yeni güncelleme var ✨</string>
-    <string name="mobile_update_notify_text">MeeTube %1$s çıktı. Yenilikleri görmek için dokunun</string>
+    <string name="mobile_update_notify_text">Zaylo %1$s çıktı. Yenilikleri görmek için dokunun</string>
     <string name="mobile_update_notify_love">Sevgiyle ve birkaç uykusuz geceyle geliştirildi. MeeTube gününüzü biraz güzelleştiriyorsa bir kahve ☕ bu işin sürmesine yardımcı olur. Tabii tamamen size kalmış ❤️</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Tema</string>
@@ -708,22 +708,22 @@
 
     <!-- NEWTUBE(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
          or counter. Never "ad-free" wording. -->
-    <string name="mobile_about_star">GitHub’da MeeTube’a yıldız ver</string>
+    <string name="mobile_about_star">GitHub’da Zaylo’a yıldız ver</string>
     <string name="mobile_about_star_desc">Ücretsiz ve açık kaynaklı. Yıldız vererek başkalarının bulmasına yardım edebilirsiniz</string>
-    <string name="mobile_about_share">MeeTube’u paylaş</string>
+    <string name="mobile_about_share">Zaylo’u paylaş</string>
     <string name="mobile_about_share_desc">Bağlantıyı beğeneceğini düşündüğünüz birine gönderin</string>
-    <string name="mobile_about_share_text">MeeTube, SmartTube tabanlı bir mobil YouTube uygulaması: %1$s</string>
+    <string name="mobile_about_share_text">Zaylo, SmartTube tabanlı bir mobil YouTube uygulaması: %1$s</string>
     <!-- MEETUBE(about): the card at the top of About. -->
     <string name="mobile_about_made_by">Geliştiren: %1$s</string>
     <string name="mobile_about_star_short">Yıldız ver</string>
     <string name="mobile_about_share_short">Paylaş</string>
     <string name="mobile_about_log_short">Günlüğü gönder</string>
-    <string name="mobile_report_heading">MeeTube’a bildir</string>
+    <string name="mobile_report_heading">Zaylo’a bildir</string>
     <string name="mobile_report_bug">Hata</string>
     <string name="mobile_report_idea">Fikir</string>
     <string name="mobile_report_title">Başlık (isteğe bağlı)</string>
     <string name="mobile_report_what_happened">Ne oldu?</string>
-    <string name="mobile_report_what_idea">MeeTube’da ne görmek isterdiniz?</string>
+    <string name="mobile_report_what_idea">Zaylo’da ne görmek isterdiniz?</string>
     <string name="mobile_report_video">Video bağlantısı (isteğe bağlı)</string>
     <string name="mobile_report_how_use">Bunu nasıl kullanırdınız? (isteğe bağlı)</string>
     <string name="mobile_report_phone">Telefon bilgilerini ekle</string>
@@ -738,18 +738,18 @@
     <string name="mobile_about_creator">Geliştirici</string>
     <string name="mobile_about_coffee_note">&lt;font color=\"#FF5F56\"&gt;●&lt;/font&gt; &lt;font color=\"#FFBD2E\"&gt;●&lt;/font&gt; &lt;font color=\"#27C93F\"&gt;●&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=\"#4ADE80\"&gt;$&lt;/font&gt; meetube --thank-you&lt;br&gt;&lt;font color=\"#E6EDF3\"&gt;&amp;#160;&amp;#160;reklam: 0 | sponsorlar: atlandı&lt;/font&gt;&lt;br&gt;&lt;font color=\"#8B949E\"&gt;// sabahın üçünde kahveyle kodlandı&lt;br&gt;// bir kahve daha? karar sizin :)&lt;/font&gt;</string>
     <string name="mobile_stats_today">Bugün</string>
-    <string name="mobile_stats_hero_label">bugün MeeTube’da</string>
+    <string name="mobile_stats_hero_label">bugün Zaylo’da</string>
     <string name="mobile_stats_videos">Videolar</string>
     <string name="mobile_stats_week_title">Son 7 gün · %1$s</string>
     <string name="mobile_stats_tap">Bir günü görmek için çubuğuna dokunun</string>
     <string name="mobile_stats_avg">Günlük ortalama</string>
     <string name="mobile_stats_watched">İzlenen</string>
-    <string name="mobile_stats_day">%1$s: MeeTube’da %2$s, izleme süresi %3$s, %4$s video</string>
+    <string name="mobile_stats_day">%1$s: Zaylo’da %2$s, izleme süresi %3$s, %4$s video</string>
     <string name="mobile_stats_storage_header">İstatistikleriniz</string>
     <string name="mobile_stats_delete">İstatistiklerimi sil</string>
     <string name="mobile_stats_delete_confirm">İstatistikleriniz silinsin mi?</string>
     <string name="mobile_stats_delete_body">Her gün için kaydedilen uygulama kullanım süresi, izleme süresi ve video sayısı silinecek. Sayım sıfırdan başlayacak.</string>
-    <string name="mobile_stats_private">İstatistikleriniz (MeeTube’da geçirdiğiniz süre, izleme süreniz ve başlattığınız videolar) yalnızca bu telefonda saklanır. Yüklenmez veya paylaşılmaz.</string>
+    <string name="mobile_stats_private">İstatistikleriniz (Zaylo’da geçirdiğiniz süre, izleme süreniz ve başlattığınız videolar) yalnızca bu telefonda saklanır. Yüklenmez veya paylaşılmaz.</string>
     <string name="mobile_stats_on_device">🔒 Yalnızca bu telefonda saklanır. Cihazınızdan hiçbir veri çıkmaz.</string>
     <plurals name="mobile_stats_delete_summary">
         <item quantity="one">Bu telefonda %d gün saklanır</item>
@@ -864,8 +864,8 @@
     <string name="widget_play_pause">Oynat veya duraklat</string>
     <string name="widget_next">Sonraki</string>
     <string name="mobile_widget_quick_actions">Hızlı işlemler</string>
-    <string name="widget_quick_actions_desc">MeeTube’u açmanın ve arama yapmanın en hızlı yolu</string>
-    <string name="widget_search_hint">MeeTube’da ara</string>
+    <string name="widget_quick_actions_desc">Zaylo’u açmanın ve arama yapmanın en hızlı yolu</string>
+    <string name="widget_search_hint">Zaylo’da ara</string>
     <string name="widget_voice">Sesli arama</string>
     <string name="mobile_settings_you_nav_avatar">Siz sekmesinde profil resmi</string>
     <string name="mobile_settings_you_nav_avatar_summary">Alt çubuk, Siz simgesi yerine profil resminizi gösterir</string>
@@ -907,7 +907,7 @@
     <string name="mobile_notifications_new_videos">Yeni videolar</string>
     <string name="mobile_notifications_history_clear">Tümünü sil</string>
     <string name="mobile_notifications_history_clear_confirm">Tüm bildirim geçmişi silinsin mi?</string>
-    <string name="mobile_notifications_history_empty">Kaçırılmış bildirim yok. MeeTube’un bildirdiği yeni videolar burada bir gün kalır.</string>
+    <string name="mobile_notifications_history_empty">Kaçırılmış bildirim yok. Zaylo’un bildirdiği yeni videolar burada bir gün kalır.</string>
     <string name="mobile_notifications_history_deleted">Geçmişten kaldırıldı</string>
     <string name="mobile_mini_needs_keep_activities">Mini oynatıcı için Geliştirici seçeneklerinde Etkinlikleri saklama kapalı olmalı</string>
 </resources>

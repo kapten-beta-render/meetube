@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için MeeTube’u yeniden başlatın</string>
+    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için Zaylo’u yeniden başlatın</string>
     <string name="mobile_settings_restart">Yeniden başlat</string>
     <string name="mobile_settings_off">Kapalı</string>
     <string name="mobile_settings_more">Diğer</string>
@@ -80,13 +80,13 @@
     <string name="mobile_settings_battery_light_desc">Animasyonlar kapatılır, buzlu cam yerine düz cam kullanılır</string>
     <string name="mobile_settings_battery_keep">Efektleri koru</string>
     <string name="mobile_settings_battery_keep_desc">Görünüm ve animasyonlar her zamanki gibi kalır</string>
-    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. MeeTube, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
+    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. Zaylo, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
     <string name="mobile_battery_saver_ask">Pil tasarrufu açık. Bu süre boyunca animasyonlar ve buzlu cam kapatılsın mı?</string>
     <string name="mobile_battery_saver_ask_action">Kapat</string>
     <string name="mobile_settings_storage_device">Cihaz depolama alanı</string>
     <string name="mobile_settings_storage_used">Toplam %2$s alanın %1$s kadarı kullanılıyor</string>
     <string name="mobile_settings_storage_free">%1$s boş</string>
-    <string name="mobile_settings_storage_app">MeeTube’un kullandığı alan</string>
+    <string name="mobile_settings_storage_app">Zaylo’un kullandığı alan</string>
     <string name="mobile_settings_storage_total">Toplam: %1$s</string>
     <string name="mobile_settings_storage_app_size">Uygulama</string>
     <string name="mobile_settings_storage_cache">Video ve resim önbelleği</string>
@@ -129,13 +129,13 @@
         <item quantity="other">%d kanal dışında tüm abonelikler</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Önce oturum açın veya bir kanala abone olun</string>
-    <string name="mobile_settings_notify_reliable">MeeTube kapalıyken</string>
+    <string name="mobile_settings_notify_reliable">Zaylo kapalıyken</string>
     <string name="mobile_settings_notify_background">Arka planda çalış</string>
-    <string name="mobile_settings_notify_background_on">İzin verildi. MeeTube kapalıyken de kontroller sürer.</string>
-    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz MeeTube kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
+    <string name="mobile_settings_notify_background_on">İzin verildi. Zaylo kapalıyken de kontroller sürer.</string>
+    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz Zaylo kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
     <string name="mobile_settings_notify_system">Ses ve görünüm</string>
-    <string name="mobile_settings_notify_system_summary">Bu telefonda MeeTube için bildirim ayarları</string>
-    <string name="mobile_settings_notify_note">MeeTube yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
+    <string name="mobile_settings_notify_system_summary">Bu telefonda Zaylo için bildirim ayarları</string>
+    <string name="mobile_settings_notify_note">Zaylo yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
     <string name="mobile_settings_24_hour">24 saat biçimini kullan</string>
     <string name="mobile_settings_24_hour_summary">İlk gösterimlerin ve canlı yayınların başlangıç saatleri için</string>
     <string name="mobile_settings_liquid_glass">Sıvı cam</string>
@@ -149,7 +149,7 @@
     <string name="mobile_settings_nav_labels">Sekme adları</string>
     <string name="mobile_settings_nav_labels_summary">Alt çubuktaki her sekmenin adını simgesinin altında göster</string>
     <string name="mobile_settings_brand_name">Üst çubukta uygulama adı</string>
-    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında MeeTube adı görünür. Kapalıyken yalnızca simge görünür.</string>
+    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında Zaylo adı görünür. Kapalıyken yalnızca simge görünür.</string>
     <string name="mobile_settings_brand_label">Özel uygulama adı</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Değiştirmek için dokunun (en fazla %2$d karakter).</string>
     <string name="mobile_settings_brand_label_body">Sol üst köşede görünecek ad (en fazla %1$d karakter)</string>
@@ -236,7 +236,7 @@
     <string name="mobile_settings_watch_history_auto">YouTube ayarımı kullan</string>
     <string name="mobile_settings_watch_history_auto_desc">YouTube hesabınızda izleme geçmişi açıksa kaydedilir</string>
     <string name="mobile_settings_watch_history_on">Her zaman kaydet</string>
-    <string name="mobile_settings_watch_history_on_desc">MeeTube her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
+    <string name="mobile_settings_watch_history_on_desc">Zaylo her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
     <string name="mobile_settings_watch_history_off">Kaydetme ve gösterme</string>
     <string name="mobile_settings_watch_history_off_desc">İzlediklerin kaydedilmez ve geçmiş gizlenir</string>
     <string name="mobile_settings_watch_history_off_shown">Kaydetme, göstermeye devam et</string>
@@ -251,7 +251,7 @@
     <string name="mobile_settings_clear_search_history">Arama geçmişini temizle</string>
     <string name="mobile_settings_clear_search_history_summary">Bu telefonda kayıtlı aramaları siler</string>
     <string name="mobile_settings_clear_search_history_confirm">Arama geçmişi temizlensin mi?</string>
-    <string name="mobile_settings_clear_search_history_body">MeeTube’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
+    <string name="mobile_settings_clear_search_history_body">Zaylo’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
 
     <string name="mobile_settings_backup_now">Şimdi yedekle</string>
     <string name="mobile_settings_backup_now_summary">Ayarlarınızı şu konuma kaydeder: %1$s</string>
@@ -260,7 +260,7 @@
     <string name="mobile_settings_restore_summary">Yedek konumu: %1$s</string>
     <string name="mobile_settings_auto_backup">Otomatik yedekleme</string>
     <string name="mobile_settings_auto_backup_off">Hiçbir zaman</string>
-    <string name="mobile_settings_backup_note">Yedek, MeeTube’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca MeeTube ayarlarınızı Google hesabınıza kendiliğinden yedekler ve MeeTube’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
+    <string name="mobile_settings_backup_note">Yedek, Zaylo’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca Zaylo ayarlarınızı Google hesabınıza kendiliğinden yedekler ve Zaylo’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
 
     <string name="mobile_settings_home_layout">Ana Sayfa düzeni</string>
     <string name="mobile_settings_app_icon">Uygulama simgesi</string>
@@ -290,7 +290,7 @@
     <string name="mobile_loader_glass_orb">Cam küre</string>
     <string name="mobile_loader_morphing_blob">Sıvı damla</string>
     <string name="mobile_loader_glass_orbit">Cam yörünge</string>
-    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için MeeTube’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
+    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için Zaylo’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
     <string name="mobile_settings_home_layout_feed">Akış</string>
     <string name="mobile_settings_home_layout_feed_desc">YouTube’daki gibi tek bir video listesi</string>
     <string name="mobile_settings_home_layout_rows">Satırlar</string>
@@ -334,7 +334,7 @@
 
     <string name="mobile_settings_screen_off">Ekran kapalıyken oynatmaya devam et</string>
     <string name="mobile_settings_screen_off_on">İzin verildi. Pil tasarrufu sesi durdurmaz.</string>
-    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. MeeTube’un arka planda çalışmasına izin vermek için dokunun.</string>
+    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. Zaylo’un arka planda çalışmasına izin vermek için dokunun.</string>
     <string name="mobile_settings_seek_thumb">İlerleme çubuğu tutamacı</string>
     <string name="mobile_settings_seek_thumb_dot">Nokta</string>
     <string name="mobile_settings_seek_thumb_picture">Kendi resminiz</string>
@@ -352,7 +352,7 @@
     <string name="mobile_settings_shorts_pip">Pencere içinde pencere</string>
     <string name="mobile_settings_shorts_pip_summary">Short oynarken uygulamadan çıkınca küçük bir pencereye küçülür</string>
     <string name="mobile_settings_shorts_background">Arka planda oynatma</string>
-    <string name="mobile_settings_shorts_background_summary">MeeTube\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
+    <string name="mobile_settings_shorts_background_summary">Zaylo\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
     <string name="mobile_settings_group_videos">Videolar</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">Video bittiğinde</string>
@@ -371,7 +371,7 @@
     <string name="mobile_settings_remember_speed_video">Her video için ayrı</string>
     <string name="mobile_settings_remember_speed_all">Tüm videolar için aynı</string>
     <string name="mobile_settings_remember_speed_none">Hatırlama</string>
-    <string name="mobile_settings_remember_speed_none_desc">MeeTube her açıldığında 1x hıza döner</string>
+    <string name="mobile_settings_remember_speed_none_desc">Zaylo her açıldığında 1x hıza döner</string>
     <string name="mobile_settings_speed_list">Diğer hızlar menüsündeki seçenekler</string>
     <string name="mobile_settings_speed_list_basic">Kısa liste</string>
     <string name="mobile_settings_speed_list_fine">Küçük adımlar</string>
@@ -417,7 +417,7 @@
     <string name="mobile_settings_loudness">Ses düzeyini dengele</string>
     <string name="mobile_settings_loudness_summary">Yüksek sesli videoları YouTube’un normal ses düzeyine indirir</string>
     <string name="mobile_settings_player_volume">Oynatıcı ses düzeyi</string>
-    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken MeeTube, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
+    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken Zaylo, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
 
     <string name="mobile_settings_caption_style">Stil</string>
     <string name="mobile_settings_caption_size">Boyut</string>
@@ -452,7 +452,7 @@
     <string name="mobile_settings_dearrow_thumbnails_summary">Küçük resimler yerine topluluğun seçtiği video karelerini gösterir</string>
     <string name="mobile_settings_dearrow_note">Listelerde gördüğünüz videoların kimlikleri DeArrow’a gönderilir.</string>
 
-    <string name="mobile_settings_advanced_note">Bu ayarlar MeeTube’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
+    <string name="mobile_settings_advanced_note">Bu ayarlar Zaylo’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
     <string name="mobile_settings_streaming">Video akışı</string>
     <string name="mobile_settings_buffer">Arabellek</string>
     <string name="mobile_settings_buffer_low_desc">Yaklaşık 25 saniye önceden yükler. En az belleği kullanır.</string>
@@ -483,7 +483,7 @@
     <string name="mobile_settings_chapter_popup_summary">Her bölüm başladığında adını gösterir. Sonraki bölüme geçmek için bildirime dokunun.</string>
     <string name="mobile_settings_network">Ağ</string>
     <string name="mobile_settings_proxy">Web proxy’si</string>
-    <string name="mobile_settings_proxy_summary">MeeTube trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
+    <string name="mobile_settings_proxy_summary">Zaylo trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
     <string name="mobile_settings_dns">YouTube sunucularını bulma yöntemi</string>
     <string name="mobile_settings_dns_ipv4">Önce IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">Varsayılan. IPv6’nın düzgün çalışmadığı ağlarda bağlantı sorununu giderir.</string>
@@ -535,7 +535,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Oynatma listeleri</string>
     <string name="mobile_settings_playlists_style_rows_short">Videolar</string>
     <string name="mobile_settings_interface_size_sample">Video başlığı bu boyutta böyle görünür</string>
-    <string name="mobile_settings_interface_size_sample_meta">MeeTube · 1,2 milyon görüntüleme · 2 gün önce</string>
+    <string name="mobile_settings_interface_size_sample_meta">Zaylo · 1,2 milyon görüntüleme · 2 gün önce</string>
     <string name="mobile_settings_tab_glow">Sekme parıltısı</string>
     <string name="mobile_settings_tab_glow_white">Beyaz</string>
     <string name="mobile_settings_tab_glow_white_desc">Sade beyaz bir parıltı (açık temada gri)</string>
@@ -585,19 +585,19 @@
     <string name="mobile_settings_transfer_export_summary">Ayarlarınızı saklayın veya başka bir telefona taşıyın</string>
     <string name="mobile_settings_transfer_share">Ayarları bir arkadaşla paylaş</string>
     <string name="mobile_settings_transfer_share_summary">Ayar dosyanızı mesajla veya e-postayla gönderin</string>
-    <string name="mobile_settings_transfer_share_text">MeeTube ayarlarım. MeeTube’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
+    <string name="mobile_settings_transfer_share_text">Zaylo ayarlarım. Zaylo’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
     <string name="mobile_settings_transfer_import">Ayarları dosyadan içe aktar</string>
     <string name="mobile_settings_transfer_import_summary">Kaydettiğiniz veya bir arkadaşınızın gönderdiği ayar dosyasını yükleyin</string>
-    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve MeeTube yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki MeeTune çalma listeleri sizinkilere eklenir.</string>
+    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve Zaylo yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki MeeTune çalma listeleri sizinkilere eklenir.</string>
     <string name="mobile_settings_transfer_import_button">İçe aktar</string>
     <string name="mobile_settings_transfer_include">Neler dahil edilsin</string>
-    <string name="mobile_settings_transfer_meetube">MeeTube ayarları</string>
+    <string name="mobile_settings_transfer_meetube">Zaylo ayarları</string>
     <string name="mobile_settings_transfer_meetune">MeeTune ayarları ve çalma listeleri</string>
     <string name="mobile_settings_transfer_both">İkisi de</string>
     <string name="mobile_settings_transfer_saved">Ayarlar kaydedildi</string>
-    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. MeeTube yeniden başlatılıyor.</string>
+    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. Zaylo yeniden başlatılıyor.</string>
     <string name="mobile_settings_transfer_failed">Ayar dosyası kaydedilemedi</string>
-    <string name="mobile_settings_transfer_not_settings">Bu bir MeeTube ayar dosyası değil</string>
+    <string name="mobile_settings_transfer_not_settings">Bu bir Zaylo ayar dosyası değil</string>
 
     <string name="mobile_settings_stable_volume">Sabit ses düzeyi</string>
     <string name="mobile_settings_stable_volume_summary">YouTube’un sıkıştırılmış sesiyle yüksek ve düşük sesler arasındaki farkı azaltır. Açacağınız sonraki videodan itibaren geçerlidir.</string>
@@ -605,7 +605,7 @@
     <string name="mobile_settings_audio_language_original">Orijinal</string>
     <string name="mobile_settings_audio_language_original_desc">Videonun orijinal dili</string>
     <string name="mobile_settings_audio_language_app">Uygulama dili</string>
-    <string name="mobile_settings_audio_language_app_desc">MeeTube’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
+    <string name="mobile_settings_audio_language_app_desc">Zaylo’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
     <string name="mobile_settings_audio_language_system">Sistem dilleri</string>
     <string name="mobile_settings_audio_language_system_desc">Android’de tercih ettiğiniz diller, belirlediğiniz sırayla</string>
     <string name="mobile_settings_auto_dubs">Otomatik dublaj</string>
@@ -761,7 +761,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Varsayılan</string>
     <string name="mobile_settings_seek_preview_quality_same">Videoyla aynı</string>
     <string name="mobile_settings_background_play">Arka planda oynatma</string>
-    <string name="mobile_settings_background_play_summary">MeeTube\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (MeeTune şarkıları çalmaya devam eder)</string>
+    <string name="mobile_settings_background_play_summary">Zaylo\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (MeeTune şarkıları çalmaya devam eder)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Açık</string>
     <string name="mobile_settings_smart_offline_summary">Ana sayfa, Shorts, abonelikler veya oynatma listelerinden bir grubu bağlantısız izlemek için Wi-Fi ile kaydeder. Sonraki grup, ancak bu gruptaki her videoyu izlediğinizde veya sildiğinizde gelir.</string>
@@ -802,10 +802,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Kiraz çiçeği yaprakları kartların arkasından savrulur</string>
     <string name="mobile_settings_home_effect_stars">Yıldızlar</string>
     <string name="mobile_settings_home_effect_stars_desc">Parıldayan sakin bir yıldızlı gökyüzü</string>
-    <string name="mobile_settings_home_effect_note">MeeTube ve MeeTune\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada MeeTune kapak parıltısı dinlenir.</string>
+    <string name="mobile_settings_home_effect_note">Zaylo ve MeeTune\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada MeeTune kapak parıltısı dinlenir.</string>
     <string name="mobile_settings_home_effect_glow_rest">Bir arka plan efekti açıkken kaydırma akıcı kalsın diye duraklatılır</string>
     <string name="mobile_settings_home_effect_home_only">Yalnızca Ana Sayfada</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca MeeTube ve MeeTune Ana Sayfasında göster, diğer sayfalarda değil</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca Zaylo ve MeeTune Ana Sayfasında göster, diğer sayfalarda değil</string>
     <string name="mobile_effects_hint">Arka plan efektlerini deneyin</string>
     <string name="mobile_settings_shorts_side_place">Yan düğmeler</string>
     <string name="mobile_settings_shorts_side_right">Sağ</string>

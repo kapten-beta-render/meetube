@@ -143,10 +143,10 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Bình luận</string>
     <string name="mobile_settings_card_style">Kiểu thẻ</string>
-    <string name="mobile_you_support">Ủng hộ MeeTube</string>
+    <string name="mobile_you_support">Ủng hộ Zaylo</string>
     <string name="mobile_card_style_plain">Tối giản</string>
     <string name="mobile_card_style_plain_desc">Kính mờ nhẹ trên nền đen với viền kính, không có màu nhấn</string>
-    <string name="mobile_card_style_minimal">MeeTube tối giản</string>
+    <string name="mobile_card_style_minimal">Zaylo tối giản</string>
     <string name="mobile_card_style_minimal_desc">Ánh màu nhấn dịu nhẹ ở góc trên phải, viền ấm dần về góc dưới phải</string>
     <string name="mobile_card_style_ember">Góc than hồng</string>
     <string name="mobile_card_style_ember_desc">Gần như đen tuyền, với một quầng sáng màu nhấn tụ ở góc dưới bên phải</string>
@@ -325,8 +325,8 @@
     <string name="mobile_signin_step1_title">Chạm “Tiếp tục với Google”</string>
     <string name="mobile_signin_step1_caption">Trang đăng nhập của Google sẽ mở ra ngay tại đây.</string>
     <string name="mobile_signin_step2_title">Chọn tài khoản của bạn và cấp quyền truy cập</string>
-    <string name="mobile_signin_step2_caption">Trang có thể nhắc tới TV hoặc thiết bị khác — điều này hoàn toàn bình thường: MeeTube đăng nhập theo cơ chế của TV nên mật khẩu của bạn không bao giờ đi qua ứng dụng.</string>
-    <string name="mobile_signin_step3_title">Quay lại MeeTube</string>
+    <string name="mobile_signin_step2_caption">Trang có thể nhắc tới TV hoặc thiết bị khác — điều này hoàn toàn bình thường: Zaylo đăng nhập theo cơ chế của TV nên mật khẩu của bạn không bao giờ đi qua ứng dụng.</string>
+    <string name="mobile_signin_step3_title">Quay lại Zaylo</string>
     <string name="mobile_signin_step3_caption">Quá trình đăng nhập sẽ tự hoàn tất — bạn không cần làm gì thêm.</string>
     <string name="mobile_signin_code_label">Google sẽ hiện mã này — hãy kiểm tra xem có khớp không:</string>
     <string name="mobile_signin_copy_hint">Chạm vào mã để sao chép</string>
@@ -364,7 +364,7 @@
     <string name="mobile_empty_generic">Chưa có nội dung nào ở đây</string>
     <string name="mobile_empty_subscriptions">Video từ các kênh bạn đăng ký sẽ xuất hiện tại đây</string>
     <string name="mobile_empty_home_history_off">YouTube không hiển thị trang chủ khi nhật ký xem trong tài khoản của bạn đang tắt. Hãy bật lại trong cài đặt nhật ký YouTube, xem vài video rồi kéo xuống để làm mới.</string>
-    <string name="mobile_empty_my_videos">Các video công khai bạn tải lên sẽ hiện ở đây. YouTube không đưa video riêng tư và không công khai vào kiểu đăng nhập TV mà MeeTube sử dụng.</string>
+    <string name="mobile_empty_my_videos">Các video công khai bạn tải lên sẽ hiện ở đây. YouTube không đưa video riêng tư và không công khai vào kiểu đăng nhập TV mà Zaylo sử dụng.</string>
     <!-- Same empty state, but the device has no working network: say so instead of blaming the feed. -->
     <string name="mobile_empty_no_connection">Không có kết nối. Hãy kiểm tra mạng và thử lại.</string>
     <!-- Channel / uploads / playlist pages (MobileChannel*Activity): the first page failed with a
@@ -594,13 +594,13 @@
     <!-- NEWTUBE(update-flow): the update sheet (Settings > About > Check for updates, the You tab's
          update row) and the notices around it. -->
     <string name="mobile_update_checking">Đang kiểm tra cập nhật…</string>
-    <string name="mobile_update_up_to_date">MeeTube đã là bản mới nhất</string>
+    <string name="mobile_update_up_to_date">Zaylo đã là bản mới nhất</string>
     <string name="mobile_update_version">Phiên bản %1$s</string>
     <string name="mobile_update_check_failed_title">Không thể kiểm tra cập nhật</string>
     <string name="mobile_update_check_failed_body">Hãy kiểm tra kết nối mạng và thử lại.</string>
     <string name="mobile_update_available_title">Có bản cập nhật mới</string>
-    <string name="mobile_update_app_version">MeeTube %1$s</string>
-    <string name="mobile_update_app_version_size">MeeTube %1$s · %2$s</string>
+    <string name="mobile_update_app_version">Zaylo %1$s</string>
+    <string name="mobile_update_app_version_size">Zaylo %1$s · %2$s</string>
     <string name="mobile_update_metered">Bạn đang dùng dữ liệu di động.</string>
     <string name="mobile_update_whats_new_in">Chi tiết bản cập nhật %1$s</string>
     <string name="mobile_update_release_notes">Chi tiết bản phát hành</string>
@@ -614,26 +614,26 @@
     <string name="mobile_update_progress">%1$s / %2$s</string>
     <string name="mobile_update_cancel">Hủy</string>
     <string name="mobile_update_download_failed_title">Tải xuống chưa hoàn tất</string>
-    <string name="mobile_update_download_failed_body">Hãy thử lại, hoặc tải MeeTube %1$s từ GitHub.</string>
+    <string name="mobile_update_download_failed_body">Hãy thử lại, hoặc tải Zaylo %1$s từ GitHub.</string>
     <string name="mobile_update_install_failed_title">Không thể mở trình cài đặt</string>
     <string name="mobile_update_github">Mở GitHub</string>
     <string name="mobile_update_try_again">Thử lại</string>
     <string name="mobile_update_ready_title">Sẵn sàng cài đặt</string>
     <string name="mobile_update_install">Cài đặt</string>
-    <string name="mobile_update_permission_title">Cho phép MeeTube cài đặt bản cập nhật</string>
+    <string name="mobile_update_permission_title">Cho phép Zaylo cài đặt bản cập nhật</string>
     <string name="mobile_update_permission_body">Android chỉ hỏi quyền này một lần. Ở màn hình tiếp theo, hãy bật “Cho phép từ nguồn này” rồi quay lại: bản cập nhật sẽ tự cài ngay.</string>
     <string name="mobile_update_open_settings">Mở cài đặt</string>
     <string name="mobile_update_not_now">Lúc khác</string>
     <string name="mobile_update_done">Xong</string>
     <string name="mobile_update_whats_new">Có gì mới</string>
-    <string name="mobile_update_updated">Đã cập nhật lên MeeTube %1$s</string>
+    <string name="mobile_update_updated">Đã cập nhật lên Zaylo %1$s</string>
     <string name="mobile_update_downloaded">Đã tải xong bản cập nhật</string>
     <string name="mobile_update_row_available">Có bản cập nhật mới</string>
     <string name="mobile_update_row_downloading">Đang tải bản cập nhật</string>
-    <string name="mobile_update_row_downloading_percent">MeeTube %1$s · %2$d%%</string>
+    <string name="mobile_update_row_downloading_percent">Zaylo %1$s · %2$d%%</string>
     <string name="mobile_update_row_ready">Bản cập nhật sẵn sàng cài đặt</string>
     <string name="mobile_update_channel_name">Cập nhật ứng dụng</string>
-    <string name="mobile_update_channel_desc">Đang tải bản cập nhật MeeTube</string>
+    <string name="mobile_update_channel_desc">Đang tải bản cập nhật Zaylo</string>
     <string name="mobile_new_uploads_channel">Video tải lên mới</string>
     <string name="mobile_new_uploads_channel_desc">Video mới từ các kênh bạn đã đăng ký</string>
     <!-- MEETUBE(issue #239): the bell beside Subscribed on a channel page -->
@@ -645,9 +645,9 @@
     <string name="mobile_channel_bell_on_master_off">Thông báo video mới đang tắt trong Cài đặt</string>
     <string name="mobile_channel_bell_turn_on">Bật lên</string>
     <string name="mobile_update_notify_channel">Phiên bản mới</string>
-    <string name="mobile_update_notify_channel_desc">Thông báo khi có phiên bản MeeTube mới</string>
+    <string name="mobile_update_notify_channel_desc">Thông báo khi có phiên bản Zaylo mới</string>
     <string name="mobile_update_notify_title">Có bản cập nhật mới ✨</string>
-    <string name="mobile_update_notify_text">MeeTube %1$s đã ra mắt. Chạm để xem có gì mới</string>
+    <string name="mobile_update_notify_text">Zaylo %1$s đã ra mắt. Chạm để xem có gì mới</string>
     <string name="mobile_update_notify_love">Được tạo nên bằng tất cả tâm huyết và vài đêm thức trắng. Nếu MeeTube giúp ngày của bạn vui hơn một chút, một ly cà phê ☕ sẽ tiếp thêm động lực cho tụi mình. Không ép buộc đâu nhé ❤️</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Giao diện</string>
@@ -657,11 +657,11 @@
 
     <!-- NEWTUBE(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
          or counter. Never "ad-free" wording. -->
-    <string name="mobile_about_star">Tặng sao cho MeeTube trên GitHub</string>
+    <string name="mobile_about_star">Tặng sao cho Zaylo trên GitHub</string>
     <string name="mobile_about_star_desc">Miễn phí và mã nguồn mở. Một ngôi sao giúp nhiều người biết đến hơn</string>
-    <string name="mobile_about_share">Chia sẻ MeeTube</string>
+    <string name="mobile_about_share">Chia sẻ Zaylo</string>
     <string name="mobile_about_share_desc">Gửi liên kết cho người bạn nghĩ sẽ thích</string>
-    <string name="mobile_about_share_text">MeeTube — ứng dụng YouTube cho điện thoại, xây dựng trên nền tảng SmartTube: %1$s</string>
+    <string name="mobile_about_share_text">Zaylo — ứng dụng YouTube cho điện thoại, xây dựng trên nền tảng SmartTube: %1$s</string>
     <!-- MEETUBE(about): the card at the top of About. -->
     <string name="mobile_about_made_by">Phát triển bởi %1$s</string>
     <string name="mobile_about_star_short">Tặng sao</string>
@@ -670,18 +670,18 @@
     <string name="mobile_about_creator">Nhà phát triển</string>
     <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> meetube --thank-you<br><font color="#E6EDF3">&#160;&#160;quảng cáo: 0 | tài trợ: đã bỏ qua</font><br><font color="#8B949E">// code lúc 3h sáng bằng caffeine nguyên chất<br>// tiếp thêm ly nữa? hoàn toàn tùy tâm :)</font>]]></string>
     <string name="mobile_stats_today">Hôm nay</string>
-    <string name="mobile_stats_hero_label">trong MeeTube hôm nay</string>
+    <string name="mobile_stats_hero_label">trong Zaylo hôm nay</string>
     <string name="mobile_stats_videos">Video</string>
     <string name="mobile_stats_week_title">7 ngày qua · %1$s</string>
     <string name="mobile_stats_tap">Chạm vào một cột để xem ngày đó</string>
     <string name="mobile_stats_avg">Trung bình ngày</string>
     <string name="mobile_stats_watched">Đã xem</string>
-    <string name="mobile_stats_day">%1$s: %2$s trong MeeTube, đã xem %3$s, %4$s video</string>
+    <string name="mobile_stats_day">%1$s: %2$s trong Zaylo, đã xem %3$s, %4$s video</string>
     <string name="mobile_stats_storage_header">Thống kê của bạn</string>
     <string name="mobile_stats_delete">Xóa thống kê của tôi</string>
     <string name="mobile_stats_delete_confirm">Xóa thống kê của bạn?</string>
     <string name="mobile_stats_delete_body">Thời gian dùng ứng dụng, thời gian xem và số lượng video đã đếm của mọi ngày đều sẽ bị xóa và đếm lại từ đầu.</string>
-    <string name="mobile_stats_private">Thống kê của bạn (thời gian mở MeeTube, thời gian xem, số video đã mở) chỉ lưu cục bộ trên điện thoại này. Chúng không bao giờ bị tải lên hay chia sẻ: không có dữ liệu nào rời khỏi máy.</string>
+    <string name="mobile_stats_private">Thống kê của bạn (thời gian mở Zaylo, thời gian xem, số video đã mở) chỉ lưu cục bộ trên điện thoại này. Chúng không bao giờ bị tải lên hay chia sẻ: không có dữ liệu nào rời khỏi máy.</string>
     <string name="mobile_stats_on_device">🔒 Chỉ lưu trên điện thoại này. Không có gì rời khỏi thiết bị của bạn.</string>
     <plurals name="mobile_stats_delete_summary">
         <item quantity="one">Đang lưu %d ngày trên điện thoại này</item>

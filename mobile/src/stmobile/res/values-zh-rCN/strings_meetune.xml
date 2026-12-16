@@ -16,7 +16,7 @@
     <string name="meetune_sleep_running">睡眠定时 · %1$s</string>
     <string name="meetune_account">账号与设置</string>
     <string name="meetune_add_account">添加账号</string>
-    <string name="meetune_to_meetube">返回 MeeTube</string>
+    <string name="meetune_to_meetube">返回 Zaylo</string>
     <string name="meetune_show_all">显示全部</string>
     <string name="meetune_more">更多</string>
     <string name="meetune_play">播放</string>
@@ -33,7 +33,7 @@
     <string name="meetune_widget_pill">MeeTune 胶囊</string>
     <string name="meetune_widget_pill_desc">带歌曲和随机播放的细长胶囊</string>
     <string name="meetune_set_widgets">小组件</string>
-    <string name="meetune_widgets_note">长按主屏幕，点按「小组件」，选择 MeeTube 即可添加 MeeTune 封面或 MeeTune 胶囊。没有播放时，它们会显示你上一首歌，并停留在上次的位置。</string>
+    <string name="meetune_widgets_note">长按主屏幕，点按「小组件」，选择 Zaylo 即可添加 MeeTune 封面或 MeeTune 胶囊。没有播放时，它们会显示你上一首歌，并停留在上次的位置。</string>
     <string name="meetune_mood">寻找你的心情</string>
     <string name="meetune_because_played">因为你听过</string>
     <string name="meetune_error">无法连接 YouTube Music。</string>
@@ -56,10 +56,10 @@
     <string name="meetune_set_customize">个性化</string>
     <string name="meetune_set_brand_name">标志旁显示 MeeTune 名称</string>
     <string name="meetune_set_brand_name_summary">关闭后，首页角落只显示爱心图标</string>
-    <string name="meetune_link_meetube">MeeTube →</string>
+    <string name="meetune_link_meetube">Zaylo →</string>
     <string name="meetune_link_meetune">MeeTune →</string>
     <string name="meetune_home_hint">点按图标切换到 MeeTune</string>
-    <string name="meetune_meetube_hint">点按图标切换到 MeeTube</string>
+    <string name="meetune_meetube_hint">点按图标切换到 Zaylo</string>
     <string name="meetune_cached">已缓存歌曲</string>
     <string name="meetune_cached_summary">无网络也能播放</string>
     <string name="meetune_local">手机音乐</string>
@@ -138,7 +138,7 @@
     <string name="meetune_eq">MeeTune 均衡器</string>
     <string name="meetune_eq_sound">声音</string>
     <string name="meetune_eq_off">关</string>
-    <string name="meetune_eq_note">在应用内塑造 MeeTune 歌曲的声音，再送到手机。MeeTube 视频保持自身声音。</string>
+    <string name="meetune_eq_note">在应用内塑造 MeeTune 歌曲的声音，再送到手机。Zaylo 视频保持自身声音。</string>
     <string name="meetune_eq_dynamic">动态</string>
     <string name="meetune_eq_manual">手动</string>
     <string name="meetune_eq_tone">音调</string>
@@ -263,7 +263,7 @@
     <string name="meetune_head_tracking_summary_none">需要手机的空间音频：戴上支持的耳机，并在其蓝牙设置中开启</string>
     <string name="meetune_crossfade">交叉淡化</string>
     <string name="meetune_volume">音量</string>
-    <string name="meetune_volume_note">仅适用于歌曲；MeeTube 使用自己的播放器音量。超过 100% 可放大安静的歌曲和手机。音量过高可能使声音失真或损坏扬声器</string>
+    <string name="meetune_volume_note">仅适用于歌曲；Zaylo 使用自己的播放器音量。超过 100% 可放大安静的歌曲和手机。音量过高可能使声音失真或损坏扬声器</string>
     <string name="meetune_crossfade_off">关</string>
     <string name="meetune_crossfade_seconds">%1$d 秒</string>
     <string name="meetune_automix">MeeTuneMix</string>
@@ -277,7 +277,7 @@
     <string name="meetune_lyrics_line">进度条上方的歌词</string>
     <string name="meetune_lyrics_line_summary">在进度条上方显示正在唱的歌词行。关闭后，点歌词按钮仍可查看歌词</string>
     <string name="meetune_word_lyrics">逐字歌词</string>
-    <string name="meetune_word_lyrics_summary">有逐字时间轴时，每个字唱到时高亮；关闭后整行同时高亮。MeeTube 的歌词中同样生效</string>
+    <string name="meetune_word_lyrics_summary">有逐字时间轴时，每个字唱到时高亮；关闭后整行同时高亮。Zaylo 的歌词中同样生效</string>
     <string name="meetune_smooth_switch_summary">切歌、返回或点选其他歌曲时，当前歌曲淡出、下一首淡入</string>
     <string name="meetune_bit_perfect">USB DAC 无损直通</string>
     <string name="meetune_bit_perfect_summary">插入 USB DAC 后，歌曲以自身采样率原样送达，绕过 Android 混音器。从下一首歌开始生效。想要纯净信号，请保持均衡器平直、关闭空间音效、音量 100%</string>
@@ -300,7 +300,7 @@
     <string name="meetune_smooth_switch_hint">切歌感觉慢？在 MeeTune 设置中关闭「平滑切歌」</string>
     <string name="meetune_speed_dial_summary">首页「再听一遍」以方形磁贴分页显示，一页九个</string>
     <string name="meetune_home_shortcut">添加到主屏幕</string>
-    <string name="meetune_home_shortcut_summary">一个可直接打开 MeeTune 的图标。长按 MeeTube 图标的菜单里也有。</string>
+    <string name="meetune_home_shortcut_summary">一个可直接打开 MeeTune 的图标。长按 Zaylo 图标的菜单里也有。</string>
     <string name="meetune_set_playback">播放</string>
     <string name="meetune_stream_high">高</string>
     <string name="meetune_stream_high_summary">歌曲的最佳音质，最高约 160 kbps</string>
