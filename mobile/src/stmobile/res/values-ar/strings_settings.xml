@@ -231,6 +231,8 @@
     <string name="mobile_settings_video_layout_cards_desc">صورة مصغّرة كبيرة لكل فيديو</string>
     <string name="mobile_settings_video_layout_list">قائمة</string>
     <string name="mobile_settings_video_layout_list_desc">صورة مصغّرة صغيرة بجانب العنوان لعرض فيديوهات أكثر على الشاشة</string>
+    <string name="mobile_settings_video_layout_grid">شبكة</string>
+    <string name="mobile_settings_video_layout_grid_desc">فيديوهان جنبًا إلى جنب، والعنوان تحت كل منهما</string>
     <string name="mobile_settings_screen_off">متابعة التشغيل عند إطفاء الشاشة</string>
     <string name="mobile_settings_screen_off_on">مسموح: لن يوقف وضع توفير البطارية الصوت</string>
     <string name="mobile_settings_screen_off_off">قد يوقف وضع توفير البطارية الصوت. انقر للسماح لـ MeeTube بالعمل في الخلفية</string>
@@ -309,6 +311,10 @@
     <string name="mobile_settings_caption_position">المسافة من أسفل الشاشة</string>
     <string name="mobile_settings_caption_second">لغة الترجمة الثانية</string>
     <string name="mobile_settings_caption_second_off">إيقاف</string>
+    <string name="mobile_settings_caption_language">لغة الترجمة</string>
+    <string name="mobile_settings_caption_language_last">آخر لغة اخترتها</string>
+    <string name="mobile_settings_caption_shorts">الترجمة في Shorts</string>
+    <string name="mobile_settings_caption_shorts_summary">إيقاف: تبدأ Shorts بلا ترجمة</string>
     <string name="mobile_settings_caption_per_channel">تذكّر الترجمة لكل قناة</string>
     <string name="mobile_settings_caption_per_channel_summary">تُفعّل الترجمة التي تختارها لتلك القناة فقط. عند الإيقاف: تُستخدم آخر لغة ترجمة اخترتها في جميع الفيديوهات</string>
     <string name="mobile_settings_caption_system">إعدادات الترجمة في Android</string>
@@ -364,6 +370,8 @@
     <string name="mobile_settings_dns_ipv4_desc">الافتراضي. يعالج مشاكل الشبكات التي لا يعمل فيها IPv6</string>
     <string name="mobile_settings_dns_system">DNS الهاتف</string>
     <string name="mobile_settings_dns_google">Google DNS</string>
+    <string name="mobile_settings_dns_cloudflare">Cloudflare DNS</string>
+    <string name="mobile_settings_dns_quad9">Quad9 DNS</string>
     <string name="mobile_settings_conscrypt">Conscrypt</string>
     <string name="mobile_settings_conscrypt_summary">مكتبة أمان مدمجة للاتصالات. قد تساعد حيث يكون YouTube محجوبًا، مع تطبيقات مثل ByeByeDPI</string>
     <string name="mobile_settings_accounts">الحسابات</string>
@@ -373,6 +381,8 @@
     <string name="mobile_settings_legacy_feeds_summary">تحميل الاشتراكات والقنوات وقوائم التشغيل بالطريقة التي يستخدمها تطبيق YouTube للتلفزيون. جرّبها إذا ظهرت فارغة</string>
     <string name="mobile_settings_channel_tabs">تبويبات القناة كما في YouTube</string>
     <string name="mobile_settings_channel_tabs_summary">تعرض صفحات القنوات تبويبات YouTube: الفيديوهات، Shorts، البث المباشر، قوائم التشغيل. عند إيقافها تظهر رفوف تطبيق التلفزيون</string>
+    <string name="mobile_settings_web_home">الصفحة الرئيسية من موقع YouTube</string>
+    <string name="mobile_settings_web_home_summary">عند تسجيل الدخول تعرض الصفحة الرئيسية اقتراحات موقع YouTube وشرائحه. عند إيقافها تظهر اقتراحات تطبيق التلفزيون</string>
     <string name="mobile_settings_version">الإصدار</string>
     <string name="mobile_settings_update_notify_summary">إعلامك عند توفّر إصدار جديد</string>
     <string name="mobile_settings_customize_look">المظهر</string>
@@ -474,6 +484,8 @@
     <string name="mobile_settings_format_info_summary">يعرض ترميز كل جودة (H.264 وVP9 وAV1) ومعدل البت في قائمة الجودة في المشغل</string>
     <string name="mobile_settings_seek_keep_playing">مواصلة التشغيل أثناء التقديم</string>
     <string name="mobile_settings_seek_keep_playing_summary">سحب شريط التقدم لا يوقف الفيديو مؤقتًا. ينتقل إلى الموضع الجديد عند رفع إصبعك</string>
+    <string name="mobile_settings_fullscreen_info">معلومات ملء الشاشة</string>
+    <string name="mobile_settings_fullscreen_info_summary">الوقت المتبقي والبطارية والساعة أعلى الفيديو في وضع ملء الشاشة</string>
     <string name="mobile_settings_seek_preview_quality">جودة معاينة التقديم</string>
     <string name="mobile_settings_seek_preview_quality_default">افتراضي</string>
     <string name="mobile_settings_seek_preview_quality_same">نفس جودة الفيديو</string>
@@ -528,4 +540,27 @@
     <string name="mobile_settings_home_effect_home_only">في الصفحة الرئيسية فقط</string>
     <string name="mobile_settings_home_effect_home_only_summary">إظهاره في الصفحة الرئيسية في MeeTube وMeeTune فقط، لا في الصفحات الأخرى</string>
     <string name="mobile_effects_hint">جرّب تأثيرات الخلفية</string>
+    <string name="mobile_settings_shorts_side_place">الأزرار الجانبية</string>
+    <string name="mobile_settings_shorts_side_right">يمين</string>
+    <string name="mobile_settings_shorts_side_left">يسار (لمستخدمي اليد اليسرى)</string>
+    <string name="mobile_settings_shorts_side_gap">المسافة بين الأزرار</string>
+    <string name="mobile_settings_player_menu">قائمة المشغّل</string>
+    <string name="mobile_settings_player_menu_summary">العناصر التي تظهر في قائمة الترس للفيديوهات وShorts</string>
+    <string name="mobile_settings_player_menu_note">أوقف ما لا تستخدمه في قائمة الترس. يبقى خيار «المزيد» دائمًا، ولا يظهر العنصر إلا حيث ينطبق.</string>
+    <string name="mobile_feed_new_uploads">فيديوهات جديدة: %d</string>
+    <string name="mobile_settings_romanized_lyrics">كلمات الأغاني بالحروف اللاتينية</string>
+    <string name="mobile_settings_romanized_lyrics_summary">تحت كل سطر بالتاميلية أو الهندية أو الكورية وغيرها، الكلمات نفسها بحروف إنجليزية</string>
+    <string name="mobile_settings_info_place">اسحب المعلومات إلى مكانها على الشاشة</string>
+    <string name="mobile_settings_info_time">الوقت المتبقي</string>
+    <string name="mobile_settings_info_battery">البطارية</string>
+    <string name="mobile_settings_info_clock">الساعة</string>
+    <string name="mobile_settings_info_icons">أيقونات</string>
+    <string name="mobile_settings_info_background">خلفية داكنة</string>
+    <string name="mobile_settings_info_stacked">واحدة تحت الأخرى</string>
+    <string name="mobile_settings_search_recent">عمليات البحث الأخيرة</string>
+    <string name="mobile_settings_search_suggested">مقترحات</string>
+    <string name="mobile_settings_search_forget">إزالة من عمليات البحث الأخيرة</string>
+    <string name="mobile_settings_new_ring">حلقة الفيديوهات الجديدة</string>
+    <string name="mobile_settings_new_ring_accent">لون التمييز</string>
+    <string name="mobile_settings_new_ring_google">ألوان Google</string>
 </resources>

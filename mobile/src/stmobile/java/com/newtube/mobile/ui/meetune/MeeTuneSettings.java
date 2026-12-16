@@ -332,6 +332,12 @@ final class MeeTuneSettings {
         tip(playback, R.drawable.ic_meetune_lyrics, getString(R.string.meetune_word_lyrics),
                 getString(R.string.meetune_word_lyrics_summary), MeeTune.wordLyrics(mActivity), false,
                 v -> MeeTune.setWordLyrics(mActivity, !MeeTune.wordLyrics(mActivity)));
+        if (android.os.Build.VERSION.SDK_INT >= 29) { // MEETUBE(issue #587): Android's own converter, from 10 on
+            playback.addView(divider());
+            tip(playback, R.drawable.ic_settings_font, getString(R.string.mobile_settings_romanized_lyrics),
+                    getString(R.string.mobile_settings_romanized_lyrics_summary), MeeTune.romanizedLyrics(mActivity), false,
+                    v -> MeeTune.setRomanizedLyrics(mActivity, !MeeTune.romanizedLyrics(mActivity)));
+        }
         // MEETUBE(issue #441): the lyrics' font and how the sung line lights.
         String[] fonts = mActivity.getResources().getStringArray(R.array.meetune_lyrics_fonts);
         int font = Math.min(MeeTune.lyricsFont(mActivity), fonts.length - 1);
@@ -905,6 +911,9 @@ final class MeeTuneSettings {
         pictured(Tiles.MT_BEST_PART, row(card, 0, getString(R.string.meetune_best_part_pill), getString(R.string.meetune_best_part_pill_summary),
                 MeeTune.bestPart(mActivity), false, v -> MeeTune.setBestPart(mActivity, !MeeTune.bestPart(mActivity))),
                 () -> MeeTune.bestPart(mActivity));
+        pictured(Tiles.MT_LYRICS_LINE, row(card, 0, getString(R.string.meetune_lyrics_line), getString(R.string.meetune_lyrics_line_summary),
+                MeeTune.lyricsLine(mActivity), false, v -> MeeTune.setLyricsLine(mActivity, !MeeTune.lyricsLine(mActivity))),
+                () -> MeeTune.lyricsLine(mActivity)); // issue #590
         pictured(Tiles.MT_LYRICS_HINT, row(card, 0, getString(R.string.meetune_lyrics_hint), getString(R.string.meetune_lyrics_hint_summary),
                 MeeTune.lyricsHint(mActivity), false, v -> MeeTune.setLyricsHint(mActivity, !MeeTune.lyricsHint(mActivity))),
                 () -> MeeTune.lyricsHint(mActivity));

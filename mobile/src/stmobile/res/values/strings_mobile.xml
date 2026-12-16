@@ -263,6 +263,16 @@
     <string name="mobile_live_chat_entry">Live chat</string>
     <string name="mobile_live_chat_title">Live chat</string>
     <string name="mobile_live_chat_empty">Waiting for messages&#8230;</string>
+    <string name="mobile_live_chat_filter">Chat filter</string>
+    <string name="mobile_live_chat_top">Top messages</string>
+    <string name="mobile_live_chat_top_summary">Shows most messages and leaves out likely spam</string>
+    <string name="mobile_live_chat_all">All messages</string>
+    <string name="mobile_live_chat_all_summary">Shows every message, likely spam too</string>
+    <string name="mobile_live_chat_gift">Sent a gift</string>
+    <string name="mobile_live_chat_name_copied">%1$s copied</string>
+    <string name="mobile_live_chat_latest">Jump to the newest message</string>
+    <string name="mobile_live_chat_pin_hide">Hide the pinned message</string>
+    <string name="mobile_live_chat_gift_count" translatable="false">x%1$d</string>
 
     <string name="mobile_sheet_close">Close</string>
 
@@ -472,6 +482,10 @@
     <string name="mobile_settings_gesture_volume_summary">Up and down on the right of the fullscreen video</string>
     <string name="mobile_settings_gesture_seek">Swipe to seek</string>
     <string name="mobile_settings_gesture_seek_summary">Sideways on the video</string>
+    <string name="mobile_settings_gesture_hold_speed">Hold for 2x speed</string>
+    <string name="mobile_settings_gesture_hold_speed_summary">Press and hold the video to play it faster</string>
+    <string name="mobile_settings_auto_fullscreen">Open videos in full screen</string>
+    <string name="mobile_settings_auto_fullscreen_summary">A wide video turns to landscape as soon as it starts</string>
     <string name="mobile_settings_double_tap_seek">Double-tap to seek</string>
     <!-- Default-locale twins of the values-es overrides below (lint ExtraTranslation). -->
     <string name="subscribed_to_channel">Subscribed</string>
@@ -795,6 +809,9 @@
     <string name="mobile_about_contributors_built_on">Built on</string>
     <string name="mobile_about_credit_zh_tw">Traditional Chinese translation (#14)</string>
     <string name="mobile_about_credit_ru">Russian translation (#194)</string>
+    <string name="mobile_about_credit_tr">Turkish translation (#569)</string>
+    <string name="mobile_about_credit_zh_cn">Simplified Chinese translation (#594)</string>
+    <string name="mobile_about_credit_lyrics">Lyrics that wrap to fit the screen, download menu fix (#584, #560)</string>
     <string name="mobile_about_credit_vi">Vietnamese translation and changelog (#315)</string>
     <string name="mobile_about_credit_signin">Web account sign-in fix for regions YouTube refuses (#422)</string>
     <string name="mobile_about_credit_storage">Smaller caches on phones low on storage or memory (#434)</string>

@@ -188,7 +188,9 @@ public class MobileChannelActivity extends MobileActivity
         findViewById(R.id.mobile_channel_sort).setOnClickListener(v -> {
             if (mPresenter != null && mActiveSectionId != -1) {
                 mSortTargetId = mActiveSectionId;
-                mPresenter.onSearchSettingsClicked(sortChannelId()); // the Latest / Popular / Oldest picker
+                Section active = mSections.get(mActiveSectionId);
+                // the Latest / Popular / Oldest picker, the Shorts tab's own on Shorts
+                mPresenter.onSearchSettingsClicked(sortChannelId(), active != null && active.shorts);
             }
         });
         setupChannelSearch();
@@ -232,6 +234,7 @@ public class MobileChannelActivity extends MobileActivity
             return;
         }
         mHeaderChannelId = id;
+        com.newtube.mobile.ui.common.NewUploads.markSeen(this, id);
         findViewById(R.id.mobile_channel_header).setVisibility(View.GONE);
         // Its place is kept (no jump) until this channel's state is known; signed out, no pill.
         mSubscribe.animate().cancel();
@@ -587,7 +590,7 @@ public class MobileChannelActivity extends MobileActivity
         mTitleView.setVisibility(bar);
         findViewById(R.id.mobile_channel_posts).setVisibility(bar);
         Section active = mSections.get(mActiveSectionId);
-        findViewById(R.id.mobile_channel_sort).setVisibility(!open && active != null && !active.shorts ? View.VISIBLE : View.GONE);
+        findViewById(R.id.mobile_channel_sort).setVisibility(!open && active != null ? View.VISIBLE : View.GONE);
         mSearchField.setVisibility(open ? View.VISIBLE : View.GONE);
         findViewById(R.id.mobile_channel_search_close).setVisibility(open ? View.VISIBLE : View.GONE);
         mSearchBox.setClickable(!open);
@@ -743,7 +746,8 @@ public class MobileChannelActivity extends MobileActivity
     private void setupGrid() {
         mLayoutManager = new GridLayoutManager(this, computeSpanCount());
         mAdapter = new VideoCardAdapter(this::onVideoClicked, this::onVideoLongClicked).shortsTiles()
-                .setListRows(com.newtube.mobile.ui.browse.HomeLayout.isVideoList(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS));
+                .setListRows(com.newtube.mobile.ui.browse.HomeLayout.isVideoList(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS))
+                .setGridCards(com.newtube.mobile.ui.browse.HomeLayout.layoutOf(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS) == com.newtube.mobile.ui.browse.HomeLayout.GRID);
         mLoadMoreFooter = new LoadMoreFailureAdapter(this::retryLoadMore);
 
         // Channel rows (rare here) span the whole grid width in multi-column layouts, and so does
@@ -817,7 +821,8 @@ public class MobileChannelActivity extends MobileActivity
      * otherwise it springs back. A claimed swipe cancels the card's press, so it never plays.
      */
     private void setupTabSwipe() {
-        mPeekAdapter = new VideoCardAdapter(video -> { }).shortsTiles().setListRows(com.newtube.mobile.ui.browse.HomeLayout.isVideoList(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS));
+        mPeekAdapter = new VideoCardAdapter(video -> { }).shortsTiles().setListRows(com.newtube.mobile.ui.browse.HomeLayout.isVideoList(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS))
+                .setGridCards(com.newtube.mobile.ui.browse.HomeLayout.layoutOf(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS) == com.newtube.mobile.ui.browse.HomeLayout.GRID);
         GridLayoutManager peekLayout = new GridLayoutManager(this, computeSpanCount());
         peekLayout.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
@@ -1029,7 +1034,7 @@ public class MobileChannelActivity extends MobileActivity
                 navHider::show, () -> false, () -> { });
         navHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card rides the nav bar, as on Home
             if (mMiniPlayer != null) { // null-safe, as Search's (whose pill comes first)
-                mMiniPlayer.followNav(navY - fold.lift(findViewById(R.id.mobile_mini_player)));
+                mMiniPlayer.followNav(fold, navY);
             }
         });
         mGrid.addOnScrollListener(navHider);
@@ -1246,8 +1251,11 @@ public class MobileChannelActivity extends MobileActivity
     private int mShortsPerColumn = 3;
 
     private int cardSpan(VideoCardAdapter adapter, int position) {
-        return adapter.isShort(position) ? 1 : mShortsPerColumn;
+        return adapter.isShort(position) ? mGridFactor : mShortsPerColumn;
     }
+
+    /** Issue #575: Grid doubles the spans; a short keeps its size, a video card halves. */
+    private int mGridFactor = 1;
 
     private int computeSpanCount() {
         return spansFor(com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(this));
@@ -1255,7 +1263,9 @@ public class MobileChannelActivity extends MobileActivity
 
     private int spansFor(int columns) {
         mShortsPerColumn = columns >= 4 ? 2 : 3;
-        return mShortsPerColumn * columns;
+        mGridFactor = com.newtube.mobile.ui.browse.HomeLayout.gridFactor(this,
+                com.newtube.mobile.ui.browse.HomeLayout.PAGE_CHANNELS);
+        return mShortsPerColumn * columns * mGridFactor;
     }
 
     /** Sync the TabLayout with the current sections (delivery order), keeping the selection. */
@@ -1311,9 +1321,9 @@ public class MobileChannelActivity extends MobileActivity
         syncLoadMoreFooter();
         TextView sort = findViewById(R.id.mobile_channel_sort);
         sort.setText(active != null && active.sort != null ? active.sort : getString(R.string.mobile_channel_sort));
-        // The sort's Latest / Popular / Oldest pages are the Videos tab's: on the Shorts tab they
-        // were filtered down to Shorts, which left the tab empty.
-        sort.setVisibility(active != null && !active.shorts && !mSearchOpen ? View.VISIBLE : View.GONE);
+        // On the Shorts tab the sort asks for the Shorts tab's own Latest / Popular / Oldest
+        // (the Videos tab's, filtered down to Shorts, left it empty).
+        sort.setVisibility(active != null && !mSearchOpen ? View.VISIBLE : View.GONE);
         if (restore) {
             mPendingScroll = active != null ? active.scroll : null;
         }

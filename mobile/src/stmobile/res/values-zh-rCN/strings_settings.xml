@@ -381,6 +381,8 @@
     <string name="mobile_settings_video_layout_cards_desc">每个视频一张大封面</string>
     <string name="mobile_settings_video_layout_list">列表</string>
     <string name="mobile_settings_video_layout_list_desc">标题旁小封面，一屏显示更多视频</string>
+    <string name="mobile_settings_video_layout_grid">网格</string>
+    <string name="mobile_settings_video_layout_grid_desc">两个视频并排，标题在各自下方</string>
     <string name="mobile_settings_screen_off">息屏继续播放</string>
     <string name="mobile_settings_screen_off_on">已允许：省电模式不会停止音频</string>
     <string name="mobile_settings_screen_off_off">省电模式可能会停止音频。点按以允许 MeeTube 在后台运行</string>
@@ -516,6 +518,10 @@
     <string name="mobile_settings_caption_position">与底部的距离</string>
     <string name="mobile_settings_caption_second">第二字幕语言</string>
     <string name="mobile_settings_caption_second_off">关</string>
+    <string name="mobile_settings_caption_language">字幕语言</string>
+    <string name="mobile_settings_caption_language_last">上次选择的</string>
+    <string name="mobile_settings_caption_shorts">Shorts 字幕</string>
+    <string name="mobile_settings_caption_shorts_summary">关闭时，Shorts 播放时不显示字幕</string>
     <string name="mobile_settings_caption_per_channel">按频道记住字幕</string>
     <string name="mobile_settings_caption_per_channel_summary">你开启的字幕只对该频道恢复。关闭时：你上次的字幕语言会跟随到每个视频</string>
     <string name="mobile_settings_caption_system">Android 字幕设置</string>
@@ -574,6 +580,8 @@
     <string name="mobile_settings_dns_ipv4_desc">默认选项。修复 IPv6 异常的网络</string>
     <string name="mobile_settings_dns_system">手机的 DNS</string>
     <string name="mobile_settings_dns_google">Google DNS</string>
+    <string name="mobile_settings_dns_cloudflare">Cloudflare DNS</string>
+    <string name="mobile_settings_dns_quad9">Quad9 DNS</string>
     <string name="mobile_settings_conscrypt">Conscrypt</string>
     <string name="mobile_settings_conscrypt_summary">内置的连接安全库。在 YouTube 被屏蔽的地区，配合 ByeByeDPI 等应用可能有帮助</string>
     <string name="mobile_settings_accounts">账号</string>
@@ -751,6 +759,15 @@
     <string name="mobile_settings_tv_summary">从这部手机把 MeeTube TV 装到你的 Android TV 上</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
+    <string name="mobile_settings_tv_code_title">用代码安装</string>
+    <string name="mobile_settings_tv_code_steps">1. 在电视上，从 Play 商店（Fire TV：Appstore）安装 AFTVnews 的 Downloader。\n2. 打开 Downloader，输入上面的代码并按 Go。它总是下载最新的 MeeTube TV。\n3. 按“安装”。第一次时电视会请你允许从 Downloader 安装：打开它，返回后再按一次“安装”。\n4. 打开 MeeTube TV。用代码登录，或者跳过。</string>
+    <string name="mobile_settings_tv_phone_title">从这部手机安装</string>
+    <string name="mobile_settings_tv_code_hint">点按代码即可复制</string>
+    <string name="mobile_settings_tv_code_copied">已复制！现在在 Downloader 中输入</string>
+    <string name="mobile_settings_tv_code_progress">完成一步就点一下：已完成 %1$d/%2$d</string>
+    <string name="mobile_settings_tv_code_all_done">全部完成！在大屏幕上畅享 MeeTube TV 🎉</string>
+    <string name="mobile_settings_tv_step_done">已完成</string>
+    <string name="mobile_settings_tv_step_todo">未完成</string>
     <string name="mobile_settings_tv_step_one">1</string>
     <string name="mobile_settings_tv_step_two">2</string>
     <string name="mobile_settings_tv_step_three">3</string>
@@ -852,6 +869,8 @@
     <string name="mobile_settings_format_info_summary">在播放器的画质菜单中显示每个画质的编码（H.264、VP9、AV1）和码率</string>
     <string name="mobile_settings_seek_keep_playing">拖动进度时继续播放</string>
     <string name="mobile_settings_seek_keep_playing_summary">拖动进度条不会暂停视频，松手后跳到新位置</string>
+    <string name="mobile_settings_fullscreen_info">全屏信息</string>
+    <string name="mobile_settings_fullscreen_info_summary">全屏视频顶部显示剩余时间、电量和时钟</string>
     <string name="mobile_settings_seek_preview_quality">拖动预览画质</string>
     <string name="mobile_settings_seek_preview_quality_default">默认</string>
     <string name="mobile_settings_seek_preview_quality_same">与视频相同</string>
@@ -860,4 +879,23 @@
     <string name="mobile_offline_mode">离线</string>
     <string name="mobile_history_search_hint">搜索历史记录</string>
     <string name="mobile_history_search_empty">历史记录里没有与“%1$s”匹配的内容</string>
+    <string name="mobile_settings_player_menu">播放器菜单</string>
+    <string name="mobile_settings_player_menu_summary">齿轮菜单在视频和 Shorts 中显示哪些选项</string>
+    <string name="mobile_settings_player_menu_note">关闭齿轮菜单中不使用的选项。“更多”始终保留，各选项只在适用时显示。</string>
+    <string name="mobile_feed_new_uploads">新视频：%d</string>
+    <string name="mobile_settings_romanized_lyrics">歌词罗马音</string>
+    <string name="mobile_settings_romanized_lyrics_summary">在泰米尔语、印地语、韩语等文字的每行歌词下方，用拉丁字母显示相同的词</string>
+    <string name="mobile_settings_info_place">将信息拖到屏幕上的位置</string>
+    <string name="mobile_settings_info_time">剩余时间</string>
+    <string name="mobile_settings_info_battery">电池</string>
+    <string name="mobile_settings_info_clock">时钟</string>
+    <string name="mobile_settings_info_icons">图标</string>
+    <string name="mobile_settings_info_background">深色背景</string>
+    <string name="mobile_settings_info_stacked">上下排列</string>
+    <string name="mobile_settings_search_recent">最近搜索</string>
+    <string name="mobile_settings_search_suggested">推荐设置</string>
+    <string name="mobile_settings_search_forget">从最近搜索中移除</string>
+    <string name="mobile_settings_new_ring">新视频圆环</string>
+    <string name="mobile_settings_new_ring_accent">强调色</string>
+    <string name="mobile_settings_new_ring_google">Google 彩虹</string>
 </resources>

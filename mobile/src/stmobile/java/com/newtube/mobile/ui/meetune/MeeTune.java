@@ -299,7 +299,37 @@ public final class MeeTune {
     /** The account Home is for: the web sign-in's slot, or "" signed out (or without an account). */
     static String account(Context context) {
         return signedIn(context)
-                ? String.valueOf(com.newtube.mobile.ui.signin.WebSignInState.selectedSlot(context)) : "";
+                ? String.valueOf(slot(context)) : "";
+    }
+
+    /**
+     * The web account MeeTune speaks as (its X-Goog-AuthUser): the one picked in MeeTune's own
+     * account menu, so switching MeeTube's account leaves it alone; MeeTube's until one is picked
+     * (or when the picked one is gone).
+     */
+    static int slot(Context context) {
+        int own = prefs(context).getInt("slot", -1);
+        for (com.newtube.mobile.ui.signin.WebSignInState.Account web
+                : com.newtube.mobile.ui.signin.WebSignInState.accounts(context)) {
+            if (web.slot == own) return own;
+        }
+        return com.newtube.mobile.ui.signin.WebSignInState.selectedSlot(context);
+    }
+
+    /** {@code slot}: MeeTune's own account from now on; -1 follows MeeTube's again. */
+    static void setSlot(Context context, int slot) {
+        prefs(context).edit().putInt("slot", slot).apply();
+    }
+
+    /** MeeTune's account's avatar URL, or null. */
+    @Nullable
+    static String photo(Context context) {
+        int slot = slot(context);
+        for (com.newtube.mobile.ui.signin.WebSignInState.Account web
+                : com.newtube.mobile.ui.signin.WebSignInState.accounts(context)) {
+            if (web.slot == slot) return web.photo;
+        }
+        return null;
     }
 
     /** MeeTune speaks as the selected account, unless its tick was tapped off: then as no one. */
@@ -726,6 +756,8 @@ public final class MeeTune {
     /** From the player's session sync: a song changing or pausing is saved at once, a playing one every 10 s. */
     public static void saveResume(Context context, Video video, long positionMs, long durationMs, boolean playing) {
         if (video == null || video.videoId == null || video.isLive) return;
+        if (video.videoId.equals(sForgotten) && !playing) return; // a dismissed song's last pause, on its way out
+        sForgotten = null;
         long now = android.os.SystemClock.elapsedRealtime();
         if (video.videoId.equals(sResumeSaved) && playing && now - sResumeAt < 10_000) return;
         sResumeSaved = video.videoId;
@@ -738,6 +770,17 @@ public final class MeeTune {
                     .put("pos", at).put("dur", Math.max(0, durationMs)).toString()).apply();
         } catch (org.json.JSONException ignored) {
         }
+    }
+
+    @Nullable
+    private static String sForgotten;
+
+    /** The mini player was dragged away (issue #533): the song isn't offered again until it plays again. */
+    static void forgetResume(Context context, @Nullable String videoId) {
+        sForgotten = videoId;
+        sResumeSaved = null;
+        prefs(context).edit().remove("resume").apply();
+        MeeTuneWidget.idle(context);
     }
 
     /** The saved song ({@code v, t, a, art, pos, dur}), or null. */
@@ -1647,6 +1690,15 @@ public final class MeeTune {
         prefs(context).edit().putBoolean("smooth_switch", on).apply();
     }
 
+    /** #590: the sung line over the song bar; off, the lyrics are only behind the Lyrics button. */
+    public static boolean lyricsLine(Context context) {
+        return prefs(context).getBoolean("lyrics_line", true);
+    }
+
+    static void setLyricsLine(Context context, boolean on) {
+        prefs(context).edit().putBoolean("lyrics_line", on).apply();
+    }
+
     /** Lyrics with word timing light word by word (MeeTune's page and MeeTube's sheet); off, line by line. */
     public static boolean wordLyrics(Context context) {
         return prefs(context).getBoolean("word_lyrics", true);
@@ -1654,6 +1706,18 @@ public final class MeeTune {
 
     static void setWordLyrics(Context context, boolean on) {
         prefs(context).edit().putBoolean("word_lyrics", on).apply();
+    }
+
+    /**
+     * MEETUBE(issue #587): lyrics of another script with the same words in Latin letters under each
+     * line, in MeeTune and in MeeTube's lyrics. Off by default: whoever reads the script needs none.
+     */
+    public static boolean romanizedLyrics(Context context) {
+        return prefs(context).getBoolean("romanized_lyrics", false);
+    }
+
+    public static void setRomanizedLyrics(Context context, boolean on) {
+        prefs(context).edit().putBoolean("romanized_lyrics", on).apply();
     }
 
     /** How the sung line lights (Customize's Lyrics animation, issue #441). */

@@ -275,6 +275,8 @@
     <string name="mobile_settings_video_layout_cards_desc">Uma miniatura grande para cada vídeo</string>
     <string name="mobile_settings_video_layout_list">Lista</string>
     <string name="mobile_settings_video_layout_list_desc">Uma miniatura pequena ao lado do título, com mais vídeos na tela</string>
+    <string name="mobile_settings_video_layout_grid">Grade</string>
+    <string name="mobile_settings_video_layout_grid_desc">Dois vídeos lado a lado, com o título embaixo de cada um</string>
 
     <string name="mobile_settings_screen_off">Continuar tocando com a tela desligada</string>
     <string name="mobile_settings_screen_off_on">Permitido: a economia de bateria não vai parar o áudio</string>
@@ -285,7 +287,7 @@
     <string name="mobile_settings_seek_thumb_picture_desc">Escolha uma imagem do celular; um GIF se mexe</string>
     <string name="mobile_settings_seek_thumb_failed">Não foi possível usar essa imagem (no máximo 5 MB)</string>
     <string name="mobile_settings_mini_type">Tipo de mini player</string>
-    <string name="mobile_settings_mini_type_default">Padrão</string>
+    <string name="mobile_settings_mini_type_default">Cartão</string>
     <string name="mobile_settings_mini_type_default_desc">Um cartão flutuante. Aperte com dois dedos para mudar o tamanho</string>
     <string name="mobile_settings_mini_type_minimal">Minimalista</string>
     <string name="mobile_settings_mini_type_minimal2">Minimalista 2</string>
@@ -368,6 +370,10 @@
     <string name="mobile_settings_caption_position">Distância da parte de baixo</string>
     <string name="mobile_settings_caption_second">Segundo idioma das legendas</string>
     <string name="mobile_settings_caption_second_off">Desativado</string>
+    <string name="mobile_settings_caption_language">Idioma das legendas</string>
+    <string name="mobile_settings_caption_language_last">O último escolhido</string>
+    <string name="mobile_settings_caption_shorts">Legendas nos Shorts</string>
+    <string name="mobile_settings_caption_shorts_summary">Desativado: os Shorts começam sem legendas</string>
     <string name="mobile_settings_caption_per_channel">Lembrar legendas por canal</string>
     <string name="mobile_settings_caption_per_channel_summary">As legendas que você ativar voltam só para esse canal. Desligado: o último idioma de legenda que você usou vale para todos os vídeos</string>
     <string name="mobile_settings_caption_system">Configurações de legenda do Android</string>
@@ -429,6 +435,8 @@
     <string name="mobile_settings_dns_ipv4_desc">O padrão. Resolve redes com IPv6 com defeito</string>
     <string name="mobile_settings_dns_system">O DNS do celular</string>
     <string name="mobile_settings_dns_google">DNS do Google</string>
+    <string name="mobile_settings_dns_cloudflare">Cloudflare DNS</string>
+    <string name="mobile_settings_dns_quad9">Quad9 DNS</string>
     <string name="mobile_settings_conscrypt">Conscrypt</string>
     <string name="mobile_settings_conscrypt_summary">Uma biblioteca de segurança embutida para conexões. Pode ajudar onde o YouTube está bloqueado, com apps como o ByeByeDPI</string>
     <string name="mobile_settings_accounts">Contas</string>
@@ -438,6 +446,8 @@
     <string name="mobile_settings_legacy_feeds_summary">Carrega Inscrições, canais e playlists do jeito que o app de TV do YouTube faz. Tente se eles voltarem vazios</string>
     <string name="mobile_settings_channel_tabs">Abas de canal do YouTube</string>
     <string name="mobile_settings_channel_tabs_summary">Os canais mostram as abas do YouTube: Vídeos, Shorts, Ao vivo, Playlists. Desligado, mostram as prateleiras do app de TV</string>
+    <string name="mobile_settings_web_home">Início da web do YouTube</string>
+    <string name="mobile_settings_web_home_summary">Com login, o Início mostra as sugestões e chips do site do YouTube. Desligado, mostra as sugestões do app de TV</string>
 
     <string name="mobile_settings_version">Versão</string>
     <string name="mobile_settings_update_notify_summary">Avisa quando uma nova versão sai, mesmo com o app fechado</string>
@@ -569,6 +579,15 @@
     <string name="mobile_settings_tv_summary">Instale o MeeTube TV na sua Android TV a partir deste celular</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
+    <string name="mobile_settings_tv_code_title">Com um código</string>
+    <string name="mobile_settings_tv_code_steps">1. Na TV, instale o Downloader da AFTVnews pela Play Store (Fire TV: Appstore).\n2. Abra o Downloader, digite o código acima e pressione Go. Ele sempre baixa o MeeTube TV mais recente.\n3. Pressione Instalar. Na primeira vez, a TV pede para permitir instalações do Downloader: ative, volte e pressione Instalar de novo.\n4. Abra o MeeTube TV. Entre com um código ou pule essa etapa.</string>
+    <string name="mobile_settings_tv_phone_title">Por este celular</string>
+    <string name="mobile_settings_tv_code_hint">Toque no código para copiar</string>
+    <string name="mobile_settings_tv_code_copied">Copiado! Agora digite no Downloader</string>
+    <string name="mobile_settings_tv_code_progress">Marque cada etapa: %1$d de %2$d feitas</string>
+    <string name="mobile_settings_tv_code_all_done">Tudo pronto! Aproveite o MeeTube TV na tela grande 🎉</string>
+    <string name="mobile_settings_tv_step_done">Feito</string>
+    <string name="mobile_settings_tv_step_todo">Ainda não</string>
     <string name="mobile_settings_tv_step_one">1</string>
     <string name="mobile_settings_tv_step_two">2</string>
     <string name="mobile_settings_tv_step_three">3</string>
@@ -645,6 +664,8 @@
     <string name="mobile_settings_format_info_summary">Mostra o codec (H.264, VP9, AV1) e a taxa de bits de cada qualidade no menu Qualidade do player</string>
     <string name="mobile_settings_seek_keep_playing">Continuar tocando ao buscar</string>
     <string name="mobile_settings_seek_keep_playing_summary">Arrastar a barra de progresso não pausa o vídeo. Ele pula para o novo ponto quando você solta</string>
+    <string name="mobile_settings_fullscreen_info">Informações em tela cheia</string>
+    <string name="mobile_settings_fullscreen_info_summary">Tempo restante, bateria e relógio no topo do vídeo em tela cheia</string>
     <string name="mobile_settings_seek_preview_quality">Qualidade da prévia ao buscar</string>
     <string name="mobile_settings_seek_preview_quality_default">Padrão</string>
     <string name="mobile_settings_seek_preview_quality_same">Igual ao vídeo</string>
@@ -695,4 +716,27 @@
     <string name="mobile_settings_home_effect_home_only">Só no Início</string>
     <string name="mobile_settings_home_effect_home_only_summary">Mostrar só no Início do MeeTube e do MeeTune, não em outras páginas</string>
     <string name="mobile_effects_hint">Experimente os efeitos de fundo</string>
+    <string name="mobile_settings_shorts_side_place">Botões laterais</string>
+    <string name="mobile_settings_shorts_side_right">Direita</string>
+    <string name="mobile_settings_shorts_side_left">Esquerda (canhotos)</string>
+    <string name="mobile_settings_shorts_side_gap">Espaço entre os botões</string>
+    <string name="mobile_settings_player_menu">Menu do player</string>
+    <string name="mobile_settings_player_menu_summary">Quais opções o menu da engrenagem mostra, em vídeos e em Shorts</string>
+    <string name="mobile_settings_player_menu_note">Desative o que você não usa no menu da engrenagem. Mais sempre fica, e cada opção só aparece onde se aplica.</string>
+    <string name="mobile_feed_new_uploads">Vídeos novos: %d</string>
+    <string name="mobile_settings_romanized_lyrics">Letras romanizadas</string>
+    <string name="mobile_settings_romanized_lyrics_summary">Abaixo de cada linha em tâmil, hindi, coreano e outras escritas, as mesmas palavras em letras latinas</string>
+    <string name="mobile_settings_info_place">Arraste as informações para o lugar delas na tela</string>
+    <string name="mobile_settings_info_time">Tempo restante</string>
+    <string name="mobile_settings_info_battery">Bateria</string>
+    <string name="mobile_settings_info_clock">Relógio</string>
+    <string name="mobile_settings_info_icons">Ícones</string>
+    <string name="mobile_settings_info_background">Fundo escuro</string>
+    <string name="mobile_settings_info_stacked">Um embaixo do outro</string>
+    <string name="mobile_settings_search_recent">Pesquisas recentes</string>
+    <string name="mobile_settings_search_suggested">Sugestões</string>
+    <string name="mobile_settings_search_forget">Remover das pesquisas recentes</string>
+    <string name="mobile_settings_new_ring">Anel de vídeos novos</string>
+    <string name="mobile_settings_new_ring_accent">Cor de destaque</string>
+    <string name="mobile_settings_new_ring_google">Arco-íris do Google</string>
 </resources>

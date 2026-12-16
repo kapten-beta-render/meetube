@@ -265,6 +265,10 @@
     <string name="mobile_settings_caption_position">Distancia desde abajo</string>
     <string name="mobile_settings_caption_second">Segundo idioma de subtítulos</string>
     <string name="mobile_settings_caption_second_off">Desactivado</string>
+    <string name="mobile_settings_caption_language">Idioma de subtítulos</string>
+    <string name="mobile_settings_caption_language_last">El último elegido</string>
+    <string name="mobile_settings_caption_shorts">Subtítulos en Shorts</string>
+    <string name="mobile_settings_caption_shorts_summary">Desactivado: los Shorts empiezan sin subtítulos</string>
     <string name="mobile_settings_caption_per_channel">Recordar los subtítulos por canal</string>
     <string name="mobile_settings_caption_per_channel_summary">Los subtítulos que actives vuelven solo en ese canal. Desactivado: tu último idioma de subtítulos te sigue a todos los vídeos</string>
     <string name="mobile_settings_caption_system">Ajustes de subtítulos de Android</string>
@@ -326,6 +330,8 @@
     <string name="mobile_settings_dns_ipv4_desc">La opción predeterminada. Arregla redes con IPv6 roto</string>
     <string name="mobile_settings_dns_system">El DNS del teléfono</string>
     <string name="mobile_settings_dns_google">DNS de Google</string>
+    <string name="mobile_settings_dns_cloudflare">Cloudflare DNS</string>
+    <string name="mobile_settings_dns_quad9">Quad9 DNS</string>
     <string name="mobile_settings_conscrypt">Conscrypt</string>
     <string name="mobile_settings_conscrypt_summary">Una biblioteca de seguridad propia para las conexiones. Puede ayudar donde YouTube está bloqueado, con apps como ByeByeDPI</string>
     <string name="mobile_settings_accounts">Cuentas</string>
@@ -335,6 +341,8 @@
     <string name="mobile_settings_legacy_feeds_summary">Carga Suscripciones, canales y listas como la app de YouTube para TV. Pruébalo si salen vacíos</string>
     <string name="mobile_settings_channel_tabs">Pestañas de canal de YouTube</string>
     <string name="mobile_settings_channel_tabs_summary">Los canales muestran las pestañas de YouTube: Videos, Shorts, En directo, Listas. Desactivado, muestran los estantes de la app de TV</string>
+    <string name="mobile_settings_web_home">Inicio web de YouTube</string>
+    <string name="mobile_settings_web_home_summary">Con sesión iniciada, Inicio muestra las sugerencias y chips de la web de YouTube. Desactivado, muestra las sugerencias de la app de TV</string>
 
     <!-- About -->
     <string name="mobile_settings_version">Versión</string>
@@ -430,6 +438,8 @@
     <string name="mobile_settings_format_info_summary">Muestra el códec (H.264, VP9, AV1) y la tasa de bits de cada calidad en el menú Calidad del reproductor</string>
     <string name="mobile_settings_seek_keep_playing">Seguir reproduciendo al buscar</string>
     <string name="mobile_settings_seek_keep_playing_summary">Arrastrar la barra de progreso no pausa el video. Salta al nuevo punto al soltarla</string>
+    <string name="mobile_settings_fullscreen_info">Información en pantalla completa</string>
+    <string name="mobile_settings_fullscreen_info_summary">Tiempo restante, batería y hora en la parte superior del video en pantalla completa</string>
     <string name="mobile_settings_seek_preview_quality">Calidad de la vista previa al buscar</string>
     <string name="mobile_settings_seek_preview_quality_default">Predeterminada</string>
     <string name="mobile_settings_seek_preview_quality_same">Igual que el video</string>
@@ -480,4 +490,27 @@
     <string name="mobile_settings_home_effect_home_only">Solo en Inicio</string>
     <string name="mobile_settings_home_effect_home_only_summary">Mostrarlo solo en Inicio de MeeTube y MeeTune, no en otras páginas</string>
     <string name="mobile_effects_hint">Prueba los efectos de fondo</string>
+    <string name="mobile_settings_shorts_side_place">Botones laterales</string>
+    <string name="mobile_settings_shorts_side_right">Derecha</string>
+    <string name="mobile_settings_shorts_side_left">Izquierda (zurdos)</string>
+    <string name="mobile_settings_shorts_side_gap">Espacio entre botones</string>
+    <string name="mobile_settings_player_menu">Menú del reproductor</string>
+    <string name="mobile_settings_player_menu_summary">Qué opciones muestra el menú del engranaje, en videos y en Shorts</string>
+    <string name="mobile_settings_player_menu_note">Desactiva lo que no uses del menú del engranaje. Más siempre se queda, y cada opción solo aparece donde corresponde.</string>
+    <string name="mobile_feed_new_uploads">Videos nuevos: %d</string>
+    <string name="mobile_settings_romanized_lyrics">Letras romanizadas</string>
+    <string name="mobile_settings_romanized_lyrics_summary">Debajo de cada línea en tamil, hindi, coreano y otras escrituras, las mismas palabras en letras latinas</string>
+    <string name="mobile_settings_info_place">Arrastra la información a su lugar en la pantalla</string>
+    <string name="mobile_settings_info_time">Tiempo restante</string>
+    <string name="mobile_settings_info_battery">Batería</string>
+    <string name="mobile_settings_info_clock">Reloj</string>
+    <string name="mobile_settings_info_icons">Iconos</string>
+    <string name="mobile_settings_info_background">Fondo oscuro</string>
+    <string name="mobile_settings_info_stacked">Uno debajo de otro</string>
+    <string name="mobile_settings_search_recent">Búsquedas recientes</string>
+    <string name="mobile_settings_search_suggested">Sugerencias</string>
+    <string name="mobile_settings_search_forget">Quitar de las búsquedas recientes</string>
+    <string name="mobile_settings_new_ring">Anillo de vídeos nuevos</string>
+    <string name="mobile_settings_new_ring_accent">Color de acento</string>
+    <string name="mobile_settings_new_ring_google">Arcoíris de Google</string>
 </resources>

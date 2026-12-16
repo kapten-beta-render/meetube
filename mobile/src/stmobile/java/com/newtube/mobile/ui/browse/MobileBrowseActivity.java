@@ -146,22 +146,24 @@ public class MobileBrowseActivity extends MobileActivity
     /** MEETUBE(issue #91): a load or refresh's ghosts take the feed's shape - cards, or rows. */
     /** Issue #92: the tab on screen as cards or as list rows, by its own Customize setting. */
     private void applyVideoLayout() {
-        String page = HomeLayout.PAGE_LIBRARY;
-        for (int chip : HOME_CHIPS) {
-            if (chip == mCurrentSectionId) {
-                page = HomeLayout.PAGE_HOME;
-            }
-        }
-        if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS) {
-            page = HomeLayout.PAGE_SUBSCRIPTIONS;
-        }
-        boolean list = HomeLayout.isVideoList(this, page);
+        boolean list = HomeLayout.isVideoList(this, layoutPage());
         if (mAdapter != null) {
             mAdapter.setListRows(list);
+            mAdapter.setGridCards(HomeLayout.layoutOf(this, layoutPage()) == HomeLayout.GRID);
         }
+        updateGridSpanCount(computeSpanCount()); // issue #575: Grid doubles the columns
         if (mFeedSkeleton != null) {
             applyFeedSkeletonShape(list);
         }
+    }
+
+    private String layoutPage() {
+        for (int chip : HOME_CHIPS) {
+            if (chip == mCurrentSectionId) {
+                return HomeLayout.PAGE_HOME;
+            }
+        }
+        return mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS ? HomeLayout.PAGE_SUBSCRIPTIONS : HomeLayout.PAGE_LIBRARY;
     }
 
     private void applyFeedSkeletonShape(boolean rows) {
@@ -229,10 +231,18 @@ public class MobileBrowseActivity extends MobileActivity
     @Nullable private Video mSubsChannel;
     /**
      * MEETUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
-     * history). YouTube's own Home chips are WEB-only, and WEB refuses the TV sign-in (400, as does
-     * every non-TV client), so they are built here. Empty = none yet, null = ask.
+     * history), after YouTube's own. Empty = none yet, null = ask.
      */
     @Nullable private List<Video> mHomeChips;
+    /**
+     * MEETUBE(web-home): YouTube's own Home chips, the web Home's (through the web sign-in), each
+     * opened like a personal chip: its feed, {@link #mYtChipFeeds}, replaces Home's. They replace
+     * the topic chips; without them (history off, no web session) the topics stay.
+     */
+    @Nullable private List<Video> mYtChips;
+    private java.util.Map<Video, MediaGroup> mYtChipFeeds = new java.util.IdentityHashMap<>();
+    @Nullable private io.reactivex.rxjava3.disposables.Disposable mYtChipsAction;
+    private static final long YT_CHIP_ID = 2_000_000;
     /** The personal chip whose channel feed is on Home now (the channel filter's feed). */
     @Nullable private Video mHomeChip;
     @Nullable private io.reactivex.rxjava3.disposables.Disposable mHomeChipsAction;
@@ -508,6 +518,8 @@ public class MobileBrowseActivity extends MobileActivity
         mSearchButton = findViewById(R.id.mobile_search_button);
         mCastButton = findViewById(R.id.mobile_cast_button);
         mBellButton = findViewById(R.id.mobile_bell_button);
+        findViewById(R.id.mobile_delete_all_button).setOnClickListener( // MEETUBE(issue #533)
+                v -> com.newtube.mobile.downloads.DownloadMenu.confirmDeleteAll(this));
         // MEETUBE(notifications): the bell opens YouTube's inbox, read with the web sign-in (the TV
         // sign-in is refused it, issue #326); the upload alerts' channels stay in Settings > Notifications.
         mBellButton.setOnClickListener(v -> com.newtube.mobile.ui.notifications.MobileNotificationsActivity.open(this));
@@ -1027,6 +1039,7 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setVisibility(View.VISIBLE);
         mMiniControls.show();
         updateMiniPlayPauseIcon(player);
+        mMiniPlayerBar.post(this::followNav); // laid out: the pill finds its place by the bar (#543)
 
         Utils.removeCallbacks(mMiniPlayerTick);
         Utils.postDelayed(mMiniPlayerTick, MINI_TICK_MS);
@@ -1840,6 +1853,9 @@ public class MobileBrowseActivity extends MobileActivity
             lens.finish();
         }
         mNavLensGliding = false;
+        if (mBottomNav != null) {
+            NavBloom.restorePill(mBottomNav);
+        }
         if (mNavPill != null && mBottomNav != null && mBottomNav.getItemBackground() == null) {
             mBottomNav.setItemBackground(mNavPill);
         }
@@ -2443,7 +2459,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (mMiniSwipe == null || (mMiniPip != null && mMiniPip.isPinned())) {
             return;
         }
-        mMiniSwipe.setHomeY(mNavY - (mNavFold != null ? mNavFold.lift(mMiniPlayerBar) : 0f));
+        mMiniSwipe.setHomeY(mNavFold != null ? mNavFold.cardHomeY(mMiniPlayerBar, mNavY) : mNavY);
     }
 
     /** A long way down, jump most of it first: the glide covers the last few rows only. */
@@ -2698,6 +2714,23 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
+     * The top bar's buttons: Search, Cast and Notifications as Settings say (Tabs, Customization),
+     * and Delete all on the Downloads page (issue #533). With none of them the whole pill goes.
+     */
+    private void syncTopActions() {
+        boolean search = NavTabs.searchOnTop(this);
+        boolean cast = com.newtube.mobile.ui.common.HomeBar.castShown(this);
+        boolean bell = com.newtube.mobile.ui.common.HomeBar.bellShown(this);
+        boolean deleteAll = isDownloadsSectionShowing()
+                && !com.newtube.mobile.downloads.DownloadMenu.deletable(this).isEmpty();
+        mSearchButton.setVisibility(search ? View.VISIBLE : View.GONE);
+        mCastButton.setVisibility(cast ? View.VISIBLE : View.GONE);
+        mBellButton.setVisibility(bell ? View.VISIBLE : View.GONE);
+        findViewById(R.id.mobile_delete_all_button).setVisibility(deleteAll ? View.VISIBLE : View.GONE);
+        ((View) mCastButton.getParent().getParent()).setVisibility(search || cast || bell || deleteAll ? View.VISIBLE : View.GONE);
+    }
+
+    /**
      * NEWTUBE(you-subscreen): state that follows the You panel and the section-from-You flag.
      * (1) The feed stays laid out under the opaque panel, so TalkBack kept walking its cards; hide
      * it (and its skeleton/error overlays) from accessibility while the panel covers it. (2) The
@@ -2706,6 +2739,7 @@ public class MobileBrowseActivity extends MobileActivity
      */
     private void onYouPanelToggled() {
         showNav();
+        syncTopActions();
         if (mYouShowing) {
             mPreview.stop(); // the You panel covers the feed: a card's preview would play on, unseen
         } else {
@@ -3770,10 +3804,14 @@ public class MobileBrowseActivity extends MobileActivity
         mRssShortsAt = now;
         mRssShortsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
                 com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService()
-                        .getRssShortsObserve(ids.toArray(new String[0])),
+                        .getRssUploadsObserve(ids.toArray(new String[0])),
                 group -> runOnUiThread(() -> {
+                    // MEETUBE(issue #582): every upload counts for the avatars' rings, the Shorts are the feed's.
+                    com.newtube.mobile.ui.common.NewUploads.set(group.getMediaItems());
+                    Helpers.removeIf(group.getMediaItems(), item -> !item.isShorts());
                     mRssShorts = VideoGroup.from(group).getVideos();
                     if (isAllSubs() && !isDestroyed()) {
+                        mStrip.select(mStrip.selected()); // rebinds the avatars
                         submitGrid();
                     }
                 }),
@@ -3822,6 +3860,9 @@ public class MobileBrowseActivity extends MobileActivity
             }
             long selected = mCurrentSectionId;
             for (int chip : HOME_CHIPS) {
+                if (chip != MediaGroup.TYPE_HOME && mYtChips != null && !mYtChips.isEmpty()) {
+                    continue; // MEETUBE(web-home): YouTube's own chips stand in for the topics
+                }
                 if (chip == MediaGroup.TYPE_MUSIC && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this)) {
                     continue; // MEETUBE(issue #482)
                 }
@@ -3830,7 +3871,14 @@ public class MobileBrowseActivity extends MobileActivity
                     chips.add(new FeedStrip.Item(chip, chip == MediaGroup.TYPE_HOME
                             ? getString(R.string.mobile_feed_all) : section.getTitle(), null, null));
                 }
-                // MEETUBE(issue #79): right after All, the account's own channels, then the topics
+                for (int i = 0; chip == MediaGroup.TYPE_HOME && mYtChips != null && i < mYtChips.size(); i++) {
+                    Video yt = mYtChips.get(i);
+                    chips.add(new FeedStrip.Item(YT_CHIP_ID + i, yt.title, null, yt));
+                    if (yt == mHomeChip) {
+                        selected = YT_CHIP_ID + i;
+                    }
+                }
+                // MEETUBE(issue #79): after All (and YouTube's chips), the account's own channels, then the topics
                 for (int i = 0; chip == MediaGroup.TYPE_HOME && mHomeChips != null && i < mHomeChips.size(); i++) {
                     Video channel = mHomeChips.get(i);
                     chips.add(new FeedStrip.Item(HOME_CHIP_ID + i, channel.getAuthor(), null, channel));
@@ -3968,6 +4016,7 @@ public class MobileBrowseActivity extends MobileActivity
                 onStripPicked(new FeedStrip.Item(-1, getString(R.string.mobile_feed_all), null, null));
                 return;
             }
+            com.newtube.mobile.ui.common.NewUploads.markSeen(this, ((Video) item.data).channelId);
             mStrip.select(item.id);
             loadSubsChannel((Video) item.data);
         } else {
@@ -4093,6 +4142,32 @@ public class MobileBrowseActivity extends MobileActivity
                     }
                 }),
                 error -> android.util.Log.w("MobileBrowse", "Home chips: " + error));
+        com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mYtChipsAction);
+        mYtChipsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
+                com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService().getHomeChipsObserve(),
+                groups -> runOnUiThread(() -> onYtChips(groups)),
+                error -> android.util.Log.w("MobileBrowse", "YouTube chips: " + error));
+    }
+
+    private void onYtChips(List<MediaGroup> groups) {
+        List<Video> chips = new ArrayList<>();
+        java.util.Map<Video, MediaGroup> feeds = new java.util.IdentityHashMap<>();
+        if (mHomeChip != null && mYtChipFeeds.containsKey(mHomeChip)) {
+            feeds.put(mHomeChip, mYtChipFeeds.get(mHomeChip)); // the chip on screen keeps its feed
+        }
+        for (MediaGroup group : groups) {
+            if (group != null && group.getTitle() != null) {
+                Video chip = new Video();
+                chip.title = group.getTitle();
+                chips.add(chip);
+                feeds.put(chip, group);
+            }
+        }
+        mYtChipFeeds = feeds;
+        mYtChips = chips;
+        if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
+            updateStrip();
+        }
     }
 
     private static boolean sameChannels(List<Video> a, @Nullable List<Video> b) {
@@ -4124,7 +4199,21 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** MEETUBE(issue #79): Home narrowed to a personal chip: that channel's uploads replace Home's feed. */
     private void loadHomeChip(Video chip) {
-        loadSubsChannel(chip);
+        MediaGroup feed = mYtChipFeeds.get(chip);
+        if (feed != null) { // MEETUBE(web-home): one of YouTube's chips, its feed paged like a channel's
+            resetFilteredFeed(chip);
+            mSubsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
+                    com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService().continueGroupObserve(feed),
+                    group -> runOnUiThread(() -> onSubsChannelPage(chip, group)),
+                    error -> runOnUiThread(() -> {
+                        if (mSubsChannel == chip) {
+                            setSkeletonVisible(false);
+                            android.util.Log.w("MobileBrowse", "YouTube chip feed: " + error);
+                        }
+                    }));
+        } else {
+            loadSubsChannel(chip);
+        }
         mHomeChip = chip; // after: the filter's reset clears it
     }
 
@@ -4361,7 +4450,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** MEETUBE(shorts): the Shorts tab is a grid of tall 9:16 cards, two to a phone row. */
     private int computeSpanCount(int span) {
-        return mCurrentSectionId == MediaGroup.TYPE_SHORTS ? span * 2 : span;
+        return span * (mCurrentSectionId == MediaGroup.TYPE_SHORTS ? 2 : HomeLayout.gridFactor(this, layoutPage()));
     }
 
     private static int toMenuItemId(int sectionId) {
@@ -4499,6 +4588,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (!isDownloadsSectionShowing() || mPresenter == null) {
             return;
         }
+        syncTopActions(); // Delete all comes and goes with what there is to delete
 
         List<DownloadItem> items = new ArrayList<>();
         for (DownloadItem item : DownloadRegistry.instance(this).itemsNewestFirst()) {
@@ -4779,6 +4869,7 @@ public class MobileBrowseActivity extends MobileActivity
             veil(false); // MEETUBE(shorts veil): back from a short by any other way
         }
         mPreview.schedule();
+        mStrip.syncRing(this);
         ((com.newtube.mobile.ui.common.HomeEffect) findViewById(R.id.mobile_home_effect)).setPaused(false);
         mTopBar.syncMark(this);
         com.newtube.mobile.downloads.SmartOffline.onAppVisible(this); // MEETUBE(issue #301)
@@ -4795,14 +4886,7 @@ public class MobileBrowseActivity extends MobileActivity
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
         // MEETUBE(search place): Search in the top bar or the bottom one, as Settings > Tabs says.
         boolean searchOnTop = NavTabs.searchOnTop(this);
-        mSearchButton.setVisibility(searchOnTop ? View.VISIBLE : View.GONE);
-        // MEETUBE(home bar): Settings > Customization hides the Cast button and the chips; with
-        // neither Cast nor Search in it, the whole pill goes.
-        boolean castShown = com.newtube.mobile.ui.common.HomeBar.castShown(this);
-        mCastButton.setVisibility(castShown ? View.VISIBLE : View.GONE);
-        boolean bellShown = com.newtube.mobile.ui.common.HomeBar.bellShown(this);
-        mBellButton.setVisibility(bellShown ? View.VISIBLE : View.GONE);
-        ((View) mCastButton.getParent().getParent()).setVisibility(castShown || bellShown || searchOnTop ? View.VISIBLE : View.GONE);
+        syncTopActions();
         updateStrip();
         if (mYouShowing && mYouHistoryAdapter != null) {
             loadYouHistory(); // back from a video: it pops into the History row

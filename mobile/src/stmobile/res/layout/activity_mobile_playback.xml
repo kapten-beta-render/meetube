@@ -457,11 +457,11 @@
 
                     <ImageButton
                         android:id="@+id/mobile_player_fullscreen"
-                        android:layout_width="@dimen/mobile_player_icon_button"
-                        android:layout_height="@dimen/mobile_player_icon_button"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/mobile_player_fullscreen"
-                        android:padding="12dp"
+                        android:padding="10dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_player_fullscreen" />
 
@@ -634,6 +634,16 @@
                 android:maxWidth="320dp"
                 android:visibility="gone"
                 tools:text="Folding Measuring Spoon" />
+
+            <!-- MEETUBE(#572): Fullscreen info - time left, battery and clock while the controls
+                 are hidden (Settings > Player). -->
+            <TextView
+                android:id="@+id/mobile_player_info_pill"
+                style="@style/MobilePlayerPill"
+                android:layout_gravity="top|left"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                tools:text="-22:33  ·  16%  ·  23:15" />
 
             <!-- Top pill: "Release to cancel" while a drag rests where playback was, "2x" while
                  press-and-hold speeds the video up. -->
@@ -1271,11 +1281,38 @@
         </com.newtube.mobile.ui.common.GlassView>
 
         <include layout="@layout/mobile_comments_panel" />
-        <include layout="@layout/mobile_description_panel" />
-        <include layout="@layout/mobile_lyrics_panel" />
-        <include layout="@layout/mobile_transcript_panel" />
-        <include layout="@layout/mobile_chapters_panel" />
-        <include layout="@layout/mobile_ask_panel" />
+        <!-- Inflated on first open (MobilePlaybackActivity.sidePanel): built eagerly, these hidden
+             sheets cost every video open their inflation. -->
+        <ViewStub
+            android:id="@+id/mobile_description_panel_stub"
+            android:inflatedId="@+id/mobile_description_panel"
+            android:layout="@layout/mobile_description_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <ViewStub
+            android:id="@+id/mobile_lyrics_panel_stub"
+            android:inflatedId="@+id/mobile_lyrics_panel"
+            android:layout="@layout/mobile_lyrics_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <ViewStub
+            android:id="@+id/mobile_transcript_panel_stub"
+            android:inflatedId="@+id/mobile_transcript_panel"
+            android:layout="@layout/mobile_transcript_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <ViewStub
+            android:id="@+id/mobile_chapters_panel_stub"
+            android:inflatedId="@+id/mobile_chapters_panel"
+            android:layout="@layout/mobile_chapters_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <ViewStub
+            android:id="@+id/mobile_ask_panel_stub"
+            android:inflatedId="@+id/mobile_ask_panel"
+            android:layout="@layout/mobile_ask_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         </FrameLayout>
 

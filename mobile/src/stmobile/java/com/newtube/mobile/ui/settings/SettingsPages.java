@@ -47,8 +47,10 @@ public final class SettingsPages {
     public static final String FEEDS_HIDDEN = "feeds_hidden";
     public static final String FEEDS_MENU = "feeds_menu";
     public static final String PLAYER_BUTTONS = "player_buttons";
+    public static final String PLAYER_MENU = "player_menu"; // MEETUBE(issue #597)
     public static final String PRIVACY = "privacy";
     public static final String PLAYBACK = "playback";
+    public static final String FULLSCREEN_INFO = "fullscreen_info"; // MEETUBE(issue #599)
     public static final String PREVIEWS = "previews";
     public static final String QUALITY = "quality";
     public static final String AUDIO = "audio";
@@ -113,10 +115,14 @@ public final class SettingsPages {
                 return AppPages.videoMenu(context);
             case PLAYER_BUTTONS:
                 return AppPages.playerButtons(context);
+            case PLAYER_MENU:
+                return AppPages.playerMenu(context);
             case PRIVACY:
                 return AppPages.privacy(context);
             case PLAYBACK:
                 return PlayerPages.playback(context);
+            case FULLSCREEN_INFO:
+                return PlayerPages.fullscreenInfo(context);
             case PREVIEWS:
                 return PlayerPages.previews(context);
             case QUALITY:
@@ -142,7 +148,7 @@ public final class SettingsPages {
             case STORAGE:
                 return StoragePage.page(context);
             case BATTERY:
-                return battery(context);
+                return BatteryPage.page(context);
             case ADVANCED:
                 return PlayerPages.advanced(context);
             case ABOUT:
@@ -224,22 +230,6 @@ public final class SettingsPages {
         }));
 
         return new Page(context.getString(R.string.header_settings), rows);
-    }
-
-    /** MEETUBE(issue #93): what Battery Saver does to the effects. */
-    private static Page battery(Context context) {
-        List<SettingsRow> rows = new ArrayList<>();
-        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_battery_manual),
-                context.getString(R.string.mobile_settings_battery_manual_summary),
-                () -> BatterySaver.isManual(context), on -> BatterySaver.setManual(context, on)));
-        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_battery_when))
-                .option(context.getString(R.string.mobile_settings_battery_light),
-                        context.getString(R.string.mobile_settings_battery_light_desc), BatterySaver.LIGHT)
-                .option(context.getString(R.string.mobile_settings_battery_keep),
-                        context.getString(R.string.mobile_settings_battery_keep_desc), BatterySaver.KEEP)
-                .bind(() -> BatterySaver.mode(context), mode -> BatterySaver.setMode(context, mode)));
-        rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_battery_note)));
-        return new Page(context.getString(R.string.mobile_settings_battery), rows);
     }
 
     /** "Dark theme, tabs, ...": the theme is what people open Customization for most. */

@@ -1279,6 +1279,8 @@ public final class MeeTunePlayerSkin {
     /** Each swinging view's running animator and where it is (0 at rest, -1 / 1 off to a side). */
     private static final java.util.Map<Object, android.animation.ValueAnimator> SWINGS = new java.util.WeakHashMap<>();
     private static final java.util.Map<Object, Float> SWUNG = new java.util.WeakHashMap<>();
+    /** Each swinging view's blur radius now, so a frame at the same radius keeps its blurred layer. */
+    private static final java.util.Map<Object, Float> BLURRED = new java.util.WeakHashMap<>();
     /** Which way the songs move: 1 forward (next, or the next song by itself), -1 back (previous). */
     private int mDir = 1;
     @Nullable
@@ -1295,8 +1297,14 @@ public final class MeeTunePlayerSkin {
         view.setScaleY(1f - 0.16f * a);
         view.setAlpha(1f - a);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            float blur = 32 * view.getResources().getDisplayMetrics().density * a;
-            view.setRenderEffect(blur < 0.5f ? null : RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP));
+            // MEETUBE(#550): in 2dp steps, and only when the step changes. A new effect every frame
+            // (each move of a dragged cover) made the GPU blur the whole cover again each time.
+            float step = 2 * view.getResources().getDisplayMetrics().density;
+            float blur = Math.round(16 * a) * step;
+            Float had = BLURRED.put(view, blur);
+            if (blur == 0f || had == null || had != blur) {
+                view.setRenderEffect(blur == 0f ? null : RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP));
+            }
         }
     }
 
@@ -1351,7 +1359,13 @@ public final class MeeTunePlayerSkin {
             android.graphics.Bitmap b = ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
             if (b != null && !b.isRecycled() && b.getConfig() != null && (android.os.Build.VERSION.SDK_INT < 26 // #419: HARDWARE is Android 8+
                     || b.getConfig() != android.graphics.Bitmap.Config.HARDWARE)) {
-                return new android.graphics.drawable.BitmapDrawable(view.getResources(), b.copy(b.getConfig(), false));
+                // MEETUBE(#550): capped like the redraw below. A full maxres copy on the main thread,
+                // as the swiped song changed, cost frames of the swing.
+                float bs = Math.min(1f, 512f / Math.max(b.getWidth(), b.getHeight()));
+                return new android.graphics.drawable.BitmapDrawable(view.getResources(), bs < 1f
+                        ? android.graphics.Bitmap.createScaledBitmap(b, Math.max(1, Math.round(b.getWidth() * bs)),
+                                Math.max(1, Math.round(b.getHeight() * bs)), true)
+                        : b.copy(b.getConfig(), false));
             }
         }
         float s = Math.min(1f, 512f / Math.max(w, h));
@@ -1909,15 +1923,17 @@ public final class MeeTunePlayerSkin {
 
     /** A song's lyrics for MeeTune Reels' flipped cover: its lines (null: none found) and, when timed, their starts. */
     public interface LyricsResult {
-        void accept(@Nullable java.util.List<String> lines, @Nullable long[] times);
+        void accept(@Nullable java.util.List<CharSequence> lines, @Nullable long[] times);
     }
 
     /** The player's own lyrics search (same sources and cache), answered on the main thread. */
-    public static void findLyrics(String videoId, @Nullable String title, @Nullable String artist, LyricsResult result) {
+    public static void findLyrics(Context context, String videoId, @Nullable String title, @Nullable String artist, LyricsResult result) {
         Lyrics.fetch(videoId, title != null ? title : "", artist != null ? artist : "", song -> {
             Lyrics lyrics = song != null ? song.lyrics(song.shown) : null;
             boolean any = lyrics != null && !lyrics.lines.isEmpty();
-            result.accept(any ? lyrics.lines : null, any ? lyrics.times : null);
+            java.util.List<CharSequence> lines = new java.util.ArrayList<>();
+            for (int i = 0; any && i < lyrics.lines.size(); i++) lines.add(lyrics.text(i, MeeTune.romanizedLyrics(context)));
+            result.accept(any ? lines : null, any ? lyrics.times : null);
         });
     }
 
@@ -1991,16 +2007,17 @@ public final class MeeTunePlayerSkin {
         mWordLyrics = MeeTune.wordLyrics(context);
         mLyricsFont = MeeTune.lyricsFont(context);
         mLyricsMotion = MeeTune.lyricsMotion(context);
+        mRomanized = MeeTune.romanizedLyrics(context);
         if (mLyrics == null || mLyrics.lines.isEmpty()) {
             mLyricLines.addView(lyricLine(context.getString(mLyricsAsked
                     ? R.string.meetune_lyrics_none : R.string.meetune_lyrics_finding), 22, 0x99FFFFFF));
         } else if (mLyrics.times == null) {
-            TextView text = lyricLine(String.join("\n", mLyrics.lines), 22, 0xE6FFFFFF);
+            TextView text = lyricLine(mLyrics.text(mRomanized), 22, 0xE6FFFFFF);
             text.setLineSpacing(0, 1.25f);
             mLyricLines.addView(text);
         } else {
             for (int i = 0; i < mLyrics.lines.size(); i++) {
-                TextView line = lyricLine(mLyrics.lines.get(i), 30, 0x59FFFFFF);
+                TextView line = lyricLine(mLyrics.text(i, mRomanized), 30, 0x59FFFFFF);
                 line.setPadding(0, 0, 0, Math.round(20 * density));
                 long at = Math.max(0, mLyrics.times[i] - mLyricsOffset);
                 line.setOnClickListener(v -> { // like Spotify: a tapped line plays from there
@@ -2077,7 +2094,7 @@ public final class MeeTunePlayerSkin {
         View hint = mRoot.findViewById(R.id.meetune_player_plain_hint);
         hint.setVisibility(View.GONE);
         TextView words = new TextView(context);
-        words.setText(android.text.TextUtils.join("\n", mLyrics.lines));
+        words.setText(mLyrics.text(MeeTune.romanizedLyrics(context)));
         words.setTextColor(0xD9FFFFFF);
         words.setTypeface(mLine.getTypeface());
         words.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, mLine.getTextSize());
@@ -2145,6 +2162,10 @@ public final class MeeTunePlayerSkin {
 
     /** The sung line's row keeps its room on the normal page, lyrics or not, so the title and bar never move. */
     private int lineRowVisibility(int mode) {
+        // #590: Customize took the sung line away; its room stays, as for a song without lyrics.
+        if (!mPlainHint && !mGamesHint && !MeeTune.lyricsLine(mRoot.getContext())) {
+            return mode == NORMAL || mode == GAMES ? View.INVISIBLE : View.GONE;
+        }
         // Games: its room always (two lines, fixed), so the board is one size whatever the song is.
         if (mode == GAMES) return timed() ? View.VISIBLE : View.INVISIBLE;
         if (mode == QUEUE) return timed() ? View.VISIBLE : View.GONE;
@@ -2164,6 +2185,8 @@ public final class MeeTunePlayerSkin {
     /** Customize's Lyrics font and animation as they were when these lyrics were shown (issue #441). */
     private int mLyricsFont;
     private int mLyricsMotion;
+    /** The Romanized lyrics setting, the same way (issue #587). */
+    private boolean mRomanized;
 
     /** Back from Customize with another font or animation: these lyrics take them at the next line. */
     private void lyricsLook() {
@@ -2175,6 +2198,10 @@ public final class MeeTunePlayerSkin {
                 mLyricLines.getChildAt(i).setAlpha(1f);
             }
             mLyricsMotion = motion;
+        }
+        if (mRomanized != MeeTune.romanizedLyrics(context)) {
+            mRomanized = !mRomanized;
+            for (int i = 0; i < mLyrics.lines.size(); i++) ((TextView) mLyricLines.getChildAt(i)).setText(mLyrics.text(i, mRomanized));
         }
         int font = MeeTune.lyricsFont(context);
         if (font == mLyricsFont) return;
@@ -2263,7 +2290,7 @@ public final class MeeTunePlayerSkin {
             mSung = sung;
             return;
         }
-        CharSequence karaoke = mWordLyrics && sung < mLyricLines.getChildCount() ? mLyrics.sung(sung, now, 0xFFFFFFFF) : null;
+        CharSequence karaoke = mWordLyrics && sung < mLyricLines.getChildCount() ? mLyrics.sung(sung, now, 0xFFFFFFFF, mRomanized) : null;
         if (karaoke != null) ((TextView) mLyricLines.getChildAt(sung)).setText(karaoke);
         if (sung == mSung && !mInBreak) return;
         lyricsLook();
@@ -2292,7 +2319,7 @@ public final class MeeTunePlayerSkin {
         }
         if (line.getScaleX() != 1f) line.animate().scaleX(1f).scaleY(1f).setDuration(320).start();
         if (line.getShadowRadius() > 0f) line.setShadowLayer(0f, 0f, 0f, 0);
-        if (mLyrics != null && mLyrics.words != null && index < mLyrics.lines.size()) line.setText(mLyrics.lines.get(index));
+        if (mLyrics != null && mLyrics.words != null && index < mLyrics.lines.size()) line.setText(mLyrics.text(index, mRomanized));
     }
 
     private boolean mInBreak;
@@ -2432,6 +2459,7 @@ public final class MeeTunePlayerSkin {
             setFocus(false); // each page's focus lays out differently: undo it in the old one
         }
         mMode = mode;
+        if (mode != NORMAL && mRomanized != MeeTune.romanizedLyrics(mRoot.getContext())) showLyrics(); // switched since
         setBare(false); // Focus's layout is the player page's alone
         if (mode == NORMAL) mControlsColumn.post(this::showExtras); // back there: bare again if both are off
         View bestPart = mRoot.findViewById(R.id.meetune_player_best_part); // the player page's alone too
@@ -3715,7 +3743,10 @@ public final class MeeTunePlayerSkin {
 
     /** Back from the pill: the page that slid away comes back out of blur (any other resume: nothing). */
     void restore() {
-        if (isShown()) showExtras(); // back from Customize: its switches show at once
+        if (isShown()) { // back from Customize: its switches show at once
+            showExtras();
+            mLineRow.setVisibility(lineRowVisibility(mMode));
+        }
         if (!isShown() || mRoot.getTranslationY() == 0f) return;
         slide(0f);
         com.newtube.mobile.ui.common.Motion.frostIn(mRoot);

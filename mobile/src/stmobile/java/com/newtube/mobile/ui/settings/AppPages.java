@@ -610,7 +610,7 @@ final class AppPages {
      * A labelled slider from {@code min} to {@code max} under the nav bar preview, saved as it moves;
      * returns what moves it to a new value without saving.
      */
-    private static IntConsumer navSlider(android.widget.LinearLayout root, String label, int min, int max, int value,
+    static IntConsumer navSlider(android.widget.LinearLayout root, String label, int min, int max, int value,
             String format, IntConsumer onChange) {
         return navSlider(root, label, min, max, value, v -> String.format(Locale.US, format, v), onChange);
     }
@@ -702,16 +702,25 @@ final class AppPages {
                 }),
                 132, Tiles.GRID, Tiles.LIST));
 
+        // MEETUBE(issue #582): the ring around a channel with new videos, on Subscriptions.
+        rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_new_ring))
+                .option(context.getString(R.string.mobile_settings_new_ring_accent), false)
+                .option(context.getString(R.string.mobile_settings_new_ring_google), true)
+                .bind(() -> com.newtube.mobile.ui.common.NewUploads.isRainbow(context),
+                        rainbow -> com.newtube.mobile.ui.common.NewUploads.setRainbow(context, rainbow)),
+                72, Tiles.NEW_RING_ACCENT, Tiles.NEW_RING_RAINBOW));
+
         // MEETUBE(list layout, issue #82): feeds, channels, playlists and search as cards or as rows;
         // issue #92: then a page at a time, each following this one until set.
-        rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_video_layout_all))
+        rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_video_layout_all))
                 .option(context.getString(R.string.mobile_settings_video_layout_cards),
-                        context.getString(R.string.mobile_settings_video_layout_cards_desc), false)
+                        context.getString(R.string.mobile_settings_video_layout_cards_desc), HomeLayout.CARDS)
                 .option(context.getString(R.string.mobile_settings_video_layout_list),
-                        context.getString(R.string.mobile_settings_video_layout_list_desc), true)
-                .bind(() -> com.newtube.mobile.ui.browse.HomeLayout.isVideoList(context),
-                        list -> com.newtube.mobile.ui.browse.HomeLayout.setVideoList(context, list)),
-                132, Tiles.FEED, Tiles.LIST));
+                        context.getString(R.string.mobile_settings_video_layout_list_desc), HomeLayout.LIST)
+                .option(context.getString(R.string.mobile_settings_video_layout_grid),
+                        context.getString(R.string.mobile_settings_video_layout_grid_desc), HomeLayout.GRID)
+                .bind(() -> HomeLayout.videoLayout(context), layout -> HomeLayout.setVideoLayout(context, layout)),
+                132, Tiles.FEED, Tiles.LIST, Tiles.GRID));
         videoLayoutPerPage(context, rows); // issue #92
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_video_menu),
                 () -> context.getString(R.string.mobile_settings_video_menu_summary), SettingsPages.FEEDS_MENU));
@@ -733,6 +742,7 @@ final class AppPages {
                     .option(context.getString(R.string.mobile_settings_video_layout_follow), HomeLayout.FOLLOW)
                     .option(context.getString(R.string.mobile_settings_video_layout_cards), HomeLayout.CARDS)
                     .option(context.getString(R.string.mobile_settings_video_layout_list), HomeLayout.LIST)
+                    .option(context.getString(R.string.mobile_settings_video_layout_grid), HomeLayout.GRID)
                     .bind(() -> HomeLayout.videoLayout(context, page), layout -> HomeLayout.setVideoLayout(context, page, layout)));
         }
     }
@@ -751,7 +761,8 @@ final class AppPages {
                 .needsRestart(), 132, Tiles.WATCH_COMPACT, Tiles.WATCH_CLASSIC));
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_player_buttons),
                 () -> context.getString(R.string.mobile_settings_player_buttons_summary), SettingsPages.PLAYER_BUTTONS));
-
+        rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_player_menu),
+                () -> context.getString(R.string.mobile_settings_player_menu_summary), SettingsPages.PLAYER_MENU));
 
         // MEETUBE(issue #303): the landscape controls at the screen corners, over the black bars.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_controls_corners),
@@ -795,6 +806,9 @@ final class AppPages {
 
         // MEETUBE(issue #188): the floating mini player's type (a pinch on the Default card sizes it).
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_mini_type))
+                .option(context.getString(R.string.mobile_settings_mini_type_pill),
+                        context.getString(R.string.mobile_settings_mini_type_pill_desc),
+                        com.newtube.mobile.ui.playback.MiniSize.PILL) // MEETUBE(issue #543)
                 .option(context.getString(R.string.mobile_settings_mini_type_default),
                         context.getString(R.string.mobile_settings_mini_type_default_desc),
                         com.newtube.mobile.ui.playback.MiniSize.DEFAULT)
@@ -807,7 +821,7 @@ final class AppPages {
                         com.newtube.mobile.ui.playback.MiniSize.DISABLED)
                 .bind(() -> com.newtube.mobile.ui.playback.MiniSize.type(context),
                         v -> com.newtube.mobile.ui.playback.MiniSize.setType(context, v)),
-                72, Tiles.MINI_DEFAULT, Tiles.MINI_MINIMAL, Tiles.MINI_MINIMAL2, Tiles.MINI_OFF));
+                72, Tiles.MINI_PILL, Tiles.MINI_DEFAULT, Tiles.MINI_MINIMAL, Tiles.MINI_MINIMAL2, Tiles.MINI_OFF));
 
         // MEETUBE(issue #528): the Default card's corners, size and shadow; the other types are
         // bars with a fixed shape, so these show only for Default.
@@ -1313,6 +1327,26 @@ final class AppPages {
                 () -> data.isContentHidden(flag), on -> data.setContentHidden(flag, on));
     }
 
+    /** MEETUBE(issue #597): the player's gear menu, one switch per row, for videos and for Shorts each. */
+    static SettingsPages.Page playerMenu(Context context) {
+        List<SettingsRow> rows = new ArrayList<>();
+        rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_player_menu_note)));
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_videos)));
+        playerMenuRows(context, rows, false, WatchLook.VIDEO_MENU);
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_shorts)));
+        playerMenuRows(context, rows, true, WatchLook.VIDEO_MENU);
+        playerMenuRows(context, rows, true, WatchLook.SHORTS_MENU);
+        return new SettingsPages.Page(context.getString(R.string.mobile_settings_player_menu), rows);
+    }
+
+    private static void playerMenuRows(Context context, List<SettingsRow> rows, boolean shorts, int[] labels) {
+        for (int label : labels) {
+            String key = WatchLook.menuKey(context, shorts, label);
+            rows.add(SettingsRow.toggle(context.getString(label), null,
+                    () -> WatchLook.isShown(context, key), on -> WatchLook.setShown(context, key, on)));
+        }
+    }
+
     /**
      * The "⋮" menu on videos and the long-press menu on tabs: one switch per item, grouped by what
      * it does instead of the menu's order. Left out: items whose switch the phone ignores (Return to
@@ -1452,6 +1486,7 @@ final class AppPages {
                     searchData.setSearchHistoryDisabled(off);
                     if (off) {
                         MediaServiceManager.instance().clearSearchHistory();
+                        SettingsSearch.forgetAll(context);
                     }
                 }));
 
@@ -1461,6 +1496,7 @@ final class AppPages {
                         R.string.mobile_settings_clear_search_history_body, R.string.mobile_settings_clear,
                         () -> {
                             MediaServiceManager.instance().clearSearchHistory();
+                            SettingsSearch.forgetAll(context);
                             MobileSnackbar.show(context, R.string.mobile_settings_cleared);
                         })));
 

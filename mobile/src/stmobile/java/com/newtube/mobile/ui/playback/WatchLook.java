@@ -3,6 +3,8 @@ package com.newtube.mobile.ui.playback;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.liskovsoft.smartyoutubetv2.tv.R;
+
 /**
  * MEETUBE(watch-look): Settings > Customization - the watch page compact (default) or classic, and
  * which player buttons show (PlayerButton reads them).
@@ -36,6 +38,22 @@ public final class WatchLook {
         prefs(context).edit().putBoolean(KEY_HIDDEN + button, !shown).apply();
     }
 
+    // MEETUBE(issue #597): the gear menu's rows, by label, for videos and for Shorts each. "More" has no
+    // switch, so the sheet is never empty.
+    public static final int[] VIDEO_MENU = {R.string.mobile_player_quality, R.string.mobile_player_audio_track,
+            R.string.mobile_player_subtitles, R.string.mobile_transcript, R.string.mobile_ask_title,
+            R.string.mobile_player_speed, R.string.mobile_settings_equalizer, R.string.mobile_settings_player_volume,
+            R.string.mobile_player_autoplay, R.string.mobile_player_sleep_timer, R.string.mobile_player_pip,
+            R.string.mobile_settings_ambient};
+    /** Shorts have all of those, and these. */
+    public static final int[] SHORTS_MENU = {R.string.mobile_menu_watch_regular, R.string.mobile_shorts_autoscroll,
+            R.string.not_interested, R.string.not_recommend_channel};
+
+    /** What a gear menu row is called in {@link #isShown}. */
+    public static String menuKey(Context context, boolean shorts, int label) {
+        return (shorts ? "shorts_menu_" : "video_menu_") + context.getResources().getResourceEntryName(label);
+    }
+
     // The watch page's button row in the order picked in Settings > Player buttons (#393).
     public static final String KEY_ORDER = "watch_button_order";
     /** Layout id names, in the layouts' own order; Like stands for its Like / Dislike pill. */
@@ -56,6 +74,26 @@ public final class WatchLook {
     public static final String[] SHORTS_SIDE = {"mobile_shorts_like", "mobile_shorts_dislike", "mobile_shorts_comments",
             "mobile_shorts_share", "mobile_shorts_save", "mobile_shorts_more"};
     public static final String[] SHORTS_TOP = {"mobile_shorts_download", "mobile_shorts_mute", "mobile_shorts_search"};
+    // The column's side (left for left-handed use) and the extra space between its buttons, in dp.
+    private static final String KEY_SHORTS_LEFT = "shorts_side_left";
+    private static final String KEY_SHORTS_GAP = "shorts_side_gap";
+    public static final int SHORTS_GAP_MAX = 24;
+
+    public static boolean shortsLeft(Context context) {
+        return prefs(context).getBoolean(KEY_SHORTS_LEFT, false);
+    }
+
+    public static void setShortsLeft(Context context, boolean left) {
+        prefs(context).edit().putBoolean(KEY_SHORTS_LEFT, left).apply();
+    }
+
+    public static int shortsGap(Context context) {
+        return Math.max(0, Math.min(SHORTS_GAP_MAX, prefs(context).getInt(KEY_SHORTS_GAP, 0)));
+    }
+
+    public static void setShortsGap(Context context, int dp) {
+        prefs(context).edit().putInt(KEY_SHORTS_GAP, dp).apply();
+    }
 
     /** The saved order of {@code buttons}; unknown names drop out, a button added later goes last. */
     public static java.util.List<String> order(Context context, String key, String[] buttons) {
