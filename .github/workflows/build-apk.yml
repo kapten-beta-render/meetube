@@ -30,7 +30,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: debug-${{ github.run_number }}
-          name: MeeTube debug test build ${{ github.run_number }} - throwaway key, not an app release
+          name: Zaylo debug test build ${{ github.run_number }} - throwaway key, not an app release
           prerelease: true
           files: |
             mobile/build/outputs/renamed_apks/stmobileDebug/MeeTube_*_arm64-v8a.apk
