@@ -1,0 +1,56 @@
+name: Fork setup
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: 'App id, lowercase, e.g. com.yourname.mytube'
+        required: true
+      dev_name:
+        description: 'Your name as About should show it. Arabic or Latin.'
+        required: true
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the patch
+        run: git apply meetube-fork-identity.patch
+      - name: Fill gradle.properties
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          DEV_NAME: ${{ inputs.dev_name }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          p = pathlib.Path('gradle.properties')
+          values = {
+              '# appId=': 'appId=' + os.environ['APP_ID'],
+              '# forkRepo=': 'forkRepo=' + os.environ['REPO'],
+              '# forkOwner=': 'forkOwner=' + os.environ['OWNER'],
+              '# forkTvRepo=': 'forkTvRepo=' + os.environ['OWNER'] + '/meetube-tv',
+              '# devName=': 'devName=' + os.environ['DEV_NAME'],
+          }
+          out, done = [], 0
+          for line in p.read_text().split('\n'):
+              for key, new in values.items():
+                  if line.startswith(key):
+                      line = new
+                      done += 1
+                      break
+              out.append(line)
+          assert done == 5, 'expected 5 lines to fill, found %d' % done
+          p.write_text('\n'.join(out))
+          PY
+          grep -n '^appId\|^fork' gradle.properties
+      - name: Commit
+        run: |
+          rm -f meetube-fork-identity.patch
+          git config user.name "fork setup"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply fork identity patch"
+          git push
