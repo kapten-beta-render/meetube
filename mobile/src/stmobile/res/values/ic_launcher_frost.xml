@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEETUBE(app icon): the Zaylo Frost tile's own edge colour, sampled from the artwork. -->
+<resources>
+    <color name="ic_launcher_frost_background">#05262B</color>
+</resources>
