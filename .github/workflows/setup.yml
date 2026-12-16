@@ -46,6 +46,11 @@ jobs:
           p.write_text('\n'.join(out))
           PY
           grep -n '^appId\|^fork' gradle.properties
+      - name: Drop the workflow-file hunk
+        # GITHUB_TOKEN may not create or update files under .github/workflows, and the patch
+        # changes release.yml. Reverting that one file keeps the push allowed; the only loss is
+        # the TV-repo line, which matters only for signed releases, not for this debug build.
+        run: git checkout -- .github/workflows/release.yml
       - name: Commit
         run: |
           rm -f meetube-fork-identity.patch
