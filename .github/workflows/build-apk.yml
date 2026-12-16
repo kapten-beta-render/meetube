@@ -19,10 +19,20 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :mobile:assembleStmobileDebug
+      # The Gradle rename task names the APKs after the upstream app (MeeTube_<version>_<abi>.apk).
+      # Copy them under this app's name here, so the artifact and the release say Zaylo and nothing
+      # in the signed release pipeline has to change.
+      - name: Name the APKs Zaylo
+        run: |
+          mkdir -p dist
+          for f in mobile/build/outputs/renamed_apks/stmobileDebug/*.apk; do
+            cp "$f" "dist/$(basename "$f" | sed 's/^MeeTube_/Zaylo_/')"
+          done
+          ls -l dist
       - uses: actions/upload-artifact@v4
         with:
-          name: meetube-debug-apk
-          path: mobile/build/outputs/**/*.apk
+          name: zaylo-debug-apk
+          path: dist/*.apk
       # A debug build has no signing secrets, so this publishes a pre-release with the APKs
       # attached instead of a version release. The tag is debug-<run number>: it never matches
       # release.yml's "v*" trigger, so this cannot start the signed release pipeline.
@@ -33,8 +43,8 @@ jobs:
           name: Zaylo debug test build ${{ github.run_number }} - throwaway key, not an app release
           prerelease: true
           files: |
-            mobile/build/outputs/renamed_apks/stmobileDebug/MeeTube_*_arm64-v8a.apk
-            mobile/build/outputs/renamed_apks/stmobileDebug/MeeTube_*_universal.apk
+            dist/Zaylo_*_arm64-v8a.apk
+            dist/Zaylo_*_universal.apk
           body: |
             Test build of this fork, built by GitHub Actions from commit `${{ github.sha }}`.
 
