@@ -162,6 +162,7 @@ android {
 
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
 
     // NEWTUBE(fdroid): no "Dependency metadata" block in the APK signing block. AGP adds it for
