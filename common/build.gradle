@@ -6,8 +6,6 @@ apply plugin: 'com.android.library'
 def forkRepo = (project.findProperty('forkRepo') ?: '').toString().trim()
 
 android {
-    resValue "string", "about_source_code_url", forkRepo ? "https://github.com/${forkRepo}" : "https://github.com"
-    resValue "string", "about_license_url", forkRepo ? "https://github.com/${forkRepo}/blob/main/LICENSE" : "https://github.com"
     namespace = 'com.liskovsoft.smartyoutubetv2.common'
 
     // FIX: Default interface methods are only supported starting with Android N (--min-api 24)
@@ -31,6 +29,8 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles 'consumer-rules.pro'
+        resValue "string", "about_source_code_url", forkRepo ? "https://github.com/${forkRepo}" : "https://github.com"
+        resValue "string", "about_license_url", forkRepo ? "https://github.com/${forkRepo}/blob/main/LICENSE" : "https://github.com"
     }
 
     buildTypes {
